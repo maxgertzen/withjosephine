@@ -7,7 +7,7 @@ import { SIGNUP_API_ROUTE } from "@/lib/http/routes";
 
 import { EmailSignupForm } from "./EmailSignupForm";
 
-const CONSENT = { consentText: "Becky's own tick box words.", privacyLinkText: "Read how" };
+const CONSENT = { consentText: "Becky's own tick box words.", privacyLinkText: "Read how", tickNeeded: "Tick the box first." };
 
 const fetchMock = vi.fn();
 
@@ -54,13 +54,20 @@ describe("EmailSignupForm", () => {
     expect(JSON.parse(fetchMock.mock.calls[0][1].body).consentText).toBe(CONSENT.consentText);
   });
 
-  it("keeps the button off until the box is ticked when the newsletter is the whole point", async () => {
+  it("keeps the button on and asks for the tick when the newsletter is the whole point", async () => {
     render(<EmailSignupForm words={WORDS} newsletter={{ box: "required", consent: CONSENT }} />);
     await typeEmail("ada@example.com");
+    await userEvent.click(screen.getByRole("button", { name: WORDS.submit }));
 
-    expect(screen.getByRole("button", { name: WORDS.submit })).toBeDisabled();
+    expect(screen.getByRole("alert")).toHaveTextContent(CONSENT.tickNeeded);
+    expect(screen.getByRole("checkbox")).toHaveAttribute("aria-invalid", "true");
+    expect(fetchMock).not.toHaveBeenCalled();
+
     await userEvent.click(screen.getByRole("checkbox"));
-    expect(screen.getByRole("button", { name: WORDS.submit })).toBeEnabled();
+    await userEvent.click(screen.getByRole("button", { name: WORDS.submit }));
+
+    await waitFor(() => expect(fetchMock).toHaveBeenCalled());
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).consentText).toBe(CONSENT.consentText);
   });
 
   it("says the email is not complete and sends nothing", async () => {

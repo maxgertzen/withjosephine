@@ -16,12 +16,6 @@ describe("SectionHeading", () => {
     expect(screen.getByRole("heading", { level: 1, name: "readings" })).toBeInTheDocument();
   });
 
-  it("renders tag when provided", () => {
-    render(<SectionHeading heading="readings" tag="✦ Offerings" />);
-
-    expect(screen.getByText("✦ Offerings")).toBeInTheDocument();
-  });
-
   it("renders subheading when provided", () => {
     render(<SectionHeading heading="readings" subheading="Each reading is unique." />);
 

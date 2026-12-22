@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import { CLARITY_MASK_PROPS } from "@/lib/clarity";
-import { smallCapsClasses } from "@/lib/textStyles";
+import { smallLabelClasses } from "@/lib/textStyles";
 
 type GiftNoteCardProps = {
   label: string;
@@ -12,7 +12,7 @@ type GiftNoteCardProps = {
 export function GiftNoteCard({ label, note, foot }: GiftNoteCardProps) {
   return (
     <div className="flex flex-col gap-2 rounded-[16px] border border-j-border-subtle bg-j-warm p-5 text-left">
-      <p className={`${smallCapsClasses} m-0 text-j-text-muted-warm`}>{label}</p>
+      <p className={`${smallLabelClasses} m-0 text-j-text-muted-warm`}>{label}</p>
       {note ? (
         <p
           className="m-0 font-display text-[1.3rem] italic leading-[1.45] text-j-deep"

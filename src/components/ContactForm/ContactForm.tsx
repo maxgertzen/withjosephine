@@ -9,7 +9,8 @@ import { TurnstileGate } from "@/components/TurnstileGate";
 import { CONTACT_DEFAULTS, type ContactFormContent } from "@/data/defaults";
 import { withNonBlankOverrides } from "@/lib/content/nonBlank";
 import { errorClasses, inputClasses, isValidEmail } from "@/lib/formStyles";
-import { CONTACT_API_ROUTE } from "@/lib/http/routes";
+import { CONTACT_API_ROUTE, HOME_SECTION_IDS } from "@/lib/http/routes";
+import { homeSectionPaddingClasses } from "@/lib/layoutStyles";
 import { mergeClasses } from "@/lib/utils";
 
 interface ContactFormProps {
@@ -24,7 +25,6 @@ const CONTACT_ERROR_ID = "contact-form-error";
 export function ContactForm({ content, className }: ContactFormProps) {
   const merged = withNonBlankOverrides(CONTACT_DEFAULTS, content);
   const {
-    sectionTag,
     heading,
     description,
     submitText,
@@ -110,10 +110,10 @@ export function ContactForm({ content, className }: ContactFormProps) {
 
   if (status === "success") {
     return (
-      <section id="contact" className={mergeClasses("py-24 px-6", className)}>
+      <section id={HOME_SECTION_IDS.contact} className={mergeClasses(homeSectionPaddingClasses, className)}>
         <div className="max-w-lg mx-auto text-center">
-          <SectionHeading tag={sectionTag} heading={successHeading ?? ""} className="mb-6" />
-          <p className="font-body text-base text-j-text-muted">{successBody}</p>
+          <SectionHeading heading={successHeading ?? ""} className="mb-6" />
+          <p className="font-body text-base text-j-text-muted-warm">{successBody}</p>
           <div className="mt-8">
             <Button type="button" variant="ghost" onClick={() => setStatus("idle")}>
               {sendAnotherButtonText}
@@ -125,11 +125,11 @@ export function ContactForm({ content, className }: ContactFormProps) {
   }
 
   return (
-    <section id="contact" className={mergeClasses("py-24 px-6", className)}>
+    <section id={HOME_SECTION_IDS.contact} className={mergeClasses(homeSectionPaddingClasses, className)}>
       <div className="max-w-lg mx-auto">
-        <SectionHeading tag={sectionTag} heading={heading} className="mb-6" />
+        <SectionHeading heading={heading} className="mb-6" />
 
-        <p className="font-body text-base text-j-text-muted text-center mb-12">{description}</p>
+        <p className="font-body text-base text-j-text-muted-warm text-center mb-12">{description}</p>
 
         <form
           onSubmit={handleSubmit}

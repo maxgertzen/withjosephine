@@ -25,7 +25,7 @@ export const legalPage = defineType({
       name: "tag",
       title: "Tag",
       type: "string",
-      description: 'Small label above the title (e.g. "✦ Privacy")',
+      hidden: true,
     }),
     defineField({
       name: "lastUpdated",

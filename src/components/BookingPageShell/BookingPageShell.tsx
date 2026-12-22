@@ -57,12 +57,8 @@ export function BookingPageShell({
           />
         ) : null}
         <div className="max-w-3xl mx-auto px-6 py-16">
-          <article className="relative bg-j-ivory border border-j-blush rounded-sm shadow-j-card">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-2 md:inset-3 border border-j-border-gold rounded-[1px]"
-            />
-            <div className="relative px-6 py-10 md:px-12 md:py-14">{children}</div>
+          <article className="bg-j-ivory border border-j-blush rounded-sm shadow-j-card">
+            <div className="px-6 py-10 md:px-12 md:py-14">{children}</div>
           </article>
           {belowCard ? <div className="mt-12 px-1 md:px-6">{belowCard}</div> : null}
         </div>

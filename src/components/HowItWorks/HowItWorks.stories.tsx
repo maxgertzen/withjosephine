@@ -15,7 +15,6 @@ export const Default: Story = {};
 export const WithCustomSteps: Story = {
   args: {
     content: {
-      sectionTag: "✦ How It Works",
       heading: "your journey",
       steps: [
         { title: "Step One", description: "Select the reading that resonates with you." },

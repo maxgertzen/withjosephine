@@ -20,6 +20,13 @@ export const GIFT_CHECK_API_ROUTE = "/api/gift/check";
 export const GIFT_SEND_API_ROUTE = "/api/gift/send";
 export const GIFT_SEND_STATUS_API_ROUTE = "/api/gift/send/status";
 
+export const HOME_SECTION_IDS = {
+  readings: "readings",
+  about: "about",
+  howItWorks: "how-it-works",
+  contact: "contact",
+} as const;
+
 export const bookingPath = (slug: string) => `/book/${slug}`;
 export const readingAnchorId = (slug: string) => `reading-${slug}`;
 export const homeReadingAnchor = (slug: string) => `/#${readingAnchorId(slug)}`;

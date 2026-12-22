@@ -218,7 +218,7 @@ export const bookingForm = defineType({
       title: "Next Page Button Text",
       type: "string",
       description: "Label on the page-advance button shown on every page except the last.",
-      initialValue: "Next →",
+      initialValue: "Next",
     }),
     defineField({
       name: "saveAndContinueLaterText",

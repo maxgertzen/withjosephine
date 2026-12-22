@@ -22,7 +22,8 @@ export const WithCustomContent: Story = {
       introGreeting: "Welcome to your journey.",
       introBody:
         "Every soul carries a unique blueprint.\n\nLet me help you uncover yours through the wisdom of the stars and the Akashic Records.",
-      ctaText: "Begin Your Journey",
+      ctaText: "Begin your journey",
+      howItWorksLinkText: "See how it works",
     },
   },
 };

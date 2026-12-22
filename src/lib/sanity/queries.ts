@@ -40,7 +40,6 @@ export const landingPageQuery = groq`
     _id,
     hero,
     about {
-      sectionTag,
       heading,
       "imageUrl": image.asset->url,
       paragraphs,
@@ -353,7 +352,6 @@ export const themeQuery = groq`
 
 export const underConstructionPageQuery = groq`
   *[_type == "underConstructionPage"][0] {
-    tag,
     heading,
     description,
     "imageUrl": image.asset->url,
@@ -365,7 +363,6 @@ export const underConstructionPageQuery = groq`
 
 export const notFoundPageQuery = groq`
   *[_type == "notFoundPage"][0] {
-    tag,
     heading,
     description,
     buttonText,
@@ -458,7 +455,6 @@ export const legalPageBySlugQuery = groq`
     _id,
     title,
     "slug": slug.current,
-    tag,
     lastUpdated,
     body,
     seo {

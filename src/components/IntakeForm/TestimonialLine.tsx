@@ -1,5 +1,5 @@
 import type { MappedTestimonial } from "@/lib/sanity/mappers";
-import { smallCapsClasses } from "@/lib/textStyles";
+import { smallLabelClasses } from "@/lib/textStyles";
 
 export type FormTestimonial = Pick<MappedTestimonial, "quote" | "name"> &
   Partial<Pick<MappedTestimonial, "detail">> & { label: string };
@@ -7,7 +7,7 @@ export type FormTestimonial = Pick<MappedTestimonial, "quote" | "name"> &
 export function TestimonialLine({ label, quote, name, detail }: FormTestimonial) {
   return (
     <figure className="m-0 border-y border-j-border-subtle py-4">
-      <p className={`${smallCapsClasses} m-0 text-j-text-muted`}>
+      <p className={`${smallLabelClasses} m-0 text-j-text-muted`}>
         {label}
       </p>
       <blockquote className="m-0 mt-1.5">

@@ -37,7 +37,7 @@ describe("Footer newsletter box", () => {
 
     expect(screen.getByRole("heading", { name: "Letters" })).toBeInTheDocument();
     expect(await screen.findByRole("checkbox")).not.toBeChecked();
-    expect(screen.getByRole("button", { name: NEWSLETTER_DEFAULTS.submit })).toBeDisabled();
+    expect(screen.getByRole("button", { name: NEWSLETTER_DEFAULTS.submit })).toBeEnabled();
   });
 
   it("is not shown on a page that turns it off, even with the switch on", () => {

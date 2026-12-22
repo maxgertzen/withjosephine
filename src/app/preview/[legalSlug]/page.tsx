@@ -26,10 +26,10 @@ export default async function LegalPagePreview({ params }: LegalPreviewProps) {
   }
 
   const { fallback, FallbackBody } = LEGAL_PAGES[legalSlug];
-  const { doc, tag, title, lastUpdated } = await resolveLegalPage(legalSlug, fallback);
+  const { doc, title, lastUpdated } = await resolveLegalPage(legalSlug, fallback);
 
   return (
-    <LegalPageLayout tag={tag} title={title} lastUpdated={lastUpdated}>
+    <LegalPageLayout title={title} lastUpdated={lastUpdated}>
       {doc?.body?.length ? <PortableTextContent value={doc.body} /> : <FallbackBody />}
     </LegalPageLayout>
   );

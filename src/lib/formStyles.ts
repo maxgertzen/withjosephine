@@ -4,14 +4,17 @@ const invalidBorderClasses =
 export const inputClasses =
   `peer bg-white/50 border border-j-border-subtle rounded-lg px-4 pt-6 pb-2 min-h-14 font-body text-base text-j-text focus:outline-none focus:border-j-text-gold ${invalidBorderClasses} w-full placeholder:text-transparent focus:placeholder:text-j-text-muted`;
 
+const floatingLabelBase =
+  "pointer-events-none absolute left-4 z-[1] origin-left font-body text-sm text-j-text-gold scale-[0.93] transition-[transform,color] duration-150 motion-reduce:transition-none peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-placeholder-shown:text-j-text-muted peer-focus:scale-[0.93] peer-focus:text-j-text-gold peer-disabled:opacity-60";
+
 export const floatingLabelClasses =
-  "pointer-events-none absolute left-4 top-1.5 z-[1] origin-[0] font-body uppercase tracking-[0.18em] text-[0.7rem] text-j-text-gold transition-all duration-150 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:text-sm peer-placeholder-shown:text-j-text-muted peer-focus:top-1.5 peer-focus:translate-y-0 peer-focus:text-[0.7rem] peer-focus:text-j-text-gold peer-disabled:opacity-60";
+  `${floatingLabelBase} top-[1.125rem] -translate-y-3 peer-focus:-translate-y-3`;
 
 export const floatingLabelMultilineClasses =
-  "pointer-events-none absolute left-4 top-1.5 z-[1] origin-[0] font-body uppercase tracking-[0.18em] text-[0.7rem] text-j-text-gold transition-all duration-150 peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-placeholder-shown:text-j-text-muted peer-focus:top-1.5 peer-focus:text-[0.7rem] peer-focus:text-j-text-gold peer-disabled:opacity-60";
+  `${floatingLabelBase} top-4 -translate-y-2.5 peer-focus:-translate-y-2.5`;
 
 export const labelClasses =
-  "font-body text-sm text-j-text-muted tracking-wide uppercase mb-2 block";
+  "font-body text-sm text-j-text-muted mb-2 block";
 
 export const errorClasses = "font-body text-sm text-red-700";
 

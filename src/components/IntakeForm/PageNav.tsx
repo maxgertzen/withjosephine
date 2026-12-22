@@ -32,7 +32,7 @@ export function PageNav({
   isSubmitting = false,
   saveLaterDisabled = false,
   submitLabel = PAYMENT_BUTTON_TEXT_FALLBACK,
-  nextLabel = "Next →",
+  nextLabel = "Next",
   saveLaterLabel = "Save and continue later",
   backToReadingsLabel = READING_PAGE_DEFAULTS.backToReadingsLabel,
   previousPageLabel = READING_PAGE_DEFAULTS.previousPageLabel,

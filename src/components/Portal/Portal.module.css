@@ -1,6 +1,6 @@
 /* ── Portal animation ─────────────────────────────────────
    Spinning portal from the "404 Portal to Nowhere" concept.
-   Uses original violet/gold palette via design tokens.
+   Uses the brand gold and midnight palette via design tokens.
    ───────────────────────────────────────────────────────── */
 
 .wrapper {
@@ -18,8 +18,8 @@
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(var(--j-violet-rgb), 0.14) 0%,
-    rgba(var(--j-violet-rgb), 0.07) 35%,
+    rgba(var(--j-accent-rgb), 0.14) 0%,
+    rgba(var(--j-accent-rgb), 0.07) 35%,
     transparent 72%
   );
   filter: blur(28px);
@@ -64,7 +64,7 @@
   aspect-ratio: 1;
   border-radius: 50%;
   animation: portalFloat 5.5s ease-in-out infinite;
-  filter: drop-shadow(0 0 34px rgba(var(--j-violet-rgb), 0.28));
+  filter: drop-shadow(0 0 34px rgba(var(--j-accent-rgb), 0.28));
 }
 
 .portal::before,
@@ -79,16 +79,16 @@
 .portal::before {
   background: conic-gradient(
     from 0deg,
-    rgba(var(--j-violet-bright-rgb), 0) 0deg,
-    rgba(var(--j-violet-bright-rgb), 0.95) 18deg,
-    rgba(var(--j-violet-rgb), 0.28) 48deg,
-    rgba(var(--j-violet-bright-rgb), 0.85) 80deg,
-    rgba(var(--j-violet-rgb), 0.16) 115deg,
-    rgba(var(--j-violet-bright-rgb), 0.9) 155deg,
-    rgba(var(--j-violet-rgb), 0.2) 210deg,
-    rgba(var(--j-violet-bright-rgb), 0.85) 260deg,
-    rgba(var(--j-violet-rgb), 0.22) 315deg,
-    rgba(var(--j-violet-bright-rgb), 0) 360deg
+    color-mix(in oklab, var(--j-accent-light) 0%, transparent) 0deg,
+    color-mix(in oklab, var(--j-accent-light) 95%, transparent) 18deg,
+    rgba(var(--j-accent-rgb), 0.28) 48deg,
+    color-mix(in oklab, var(--j-accent-light) 85%, transparent) 80deg,
+    rgba(var(--j-accent-rgb), 0.16) 115deg,
+    color-mix(in oklab, var(--j-accent-light) 90%, transparent) 155deg,
+    rgba(var(--j-accent-rgb), 0.2) 210deg,
+    color-mix(in oklab, var(--j-accent-light) 85%, transparent) 260deg,
+    rgba(var(--j-accent-rgb), 0.22) 315deg,
+    color-mix(in oklab, var(--j-accent-light) 0%, transparent) 360deg
   );
   mask: radial-gradient(circle, transparent 48%, #000 57%, #000 67%, transparent 76%);
   filter: blur(3px) saturate(1.2);
@@ -101,19 +101,19 @@
   background:
     radial-gradient(
       circle at 50% 50%,
-      rgba(10, 3, 20, 1) 0%,
-      rgba(22, 6, 31, 0.98) 44%,
-      rgba(84, 24, 122, 0.65) 62%,
-      rgba(210, 165, 255, 0.12) 74%,
+      var(--j-bg-dark) 0%,
+      var(--j-bg-interactive) 48%,
+      rgba(var(--j-accent-rgb), 0.35) 64%,
+      color-mix(in oklab, var(--j-accent-light) 12%, transparent) 74%,
       transparent 80%
     ),
     conic-gradient(
       from 180deg,
-      rgba(196, 148, 255, 0),
-      rgba(196, 148, 255, 0.28),
-      rgba(111, 39, 160, 0.12),
-      rgba(196, 148, 255, 0.24),
-      rgba(196, 148, 255, 0)
+      color-mix(in oklab, var(--j-accent-light) 0%, transparent),
+      color-mix(in oklab, var(--j-accent-light) 28%, transparent),
+      rgba(var(--j-accent-rgb), 0.12),
+      color-mix(in oklab, var(--j-accent-light) 24%, transparent),
+      color-mix(in oklab, var(--j-accent-light) 0%, transparent)
     );
   filter: blur(10px);
   animation: portalSpinReverse 16s linear infinite;
@@ -126,14 +126,14 @@
   border-radius: 50%;
   background: radial-gradient(
     circle at 50% 50%,
-    #020104 0%,
-    #0a0314 45%,
-    #150623 78%,
+    var(--j-bg-dark) 0%,
+    color-mix(in oklab, var(--j-bg-dark) 92%, transparent) 50%,
+    var(--j-bg-interactive) 80%,
     transparent 100%
   );
   box-shadow:
-    inset 0 0 38px rgba(var(--j-violet-rgb), 0.18),
-    0 0 36px rgba(var(--j-violet-rgb), 0.14);
+    inset 0 0 38px rgba(var(--j-accent-rgb), 0.18),
+    0 0 36px rgba(var(--j-accent-rgb), 0.14);
   overflow: hidden;
 }
 
@@ -145,8 +145,8 @@
   background: radial-gradient(
     circle at 50% 50%,
     transparent 0%,
-    rgba(135, 78, 200, 0.1) 58%,
-    rgba(135, 78, 200, 0) 78%
+    rgba(var(--j-accent-rgb), 0.1) 58%,
+    rgba(var(--j-accent-rgb), 0) 78%
   );
   animation: corePulse 4s ease-in-out infinite;
 }
@@ -158,18 +158,18 @@
   border-radius: 50%;
   z-index: 1;
   background:
-    radial-gradient(2.5px 2.5px at 20% 30%, #fff, transparent 50%),
-    radial-gradient(2px 2px at 68% 20%, #fff, transparent 50%),
-    radial-gradient(2.5px 2.5px at 62% 68%, #fff, transparent 50%),
-    radial-gradient(2px 2px at 35% 72%, rgba(255, 255, 255, 0.95), transparent 50%),
-    radial-gradient(2.5px 2.5px at 48% 42%, #fff, transparent 50%),
-    radial-gradient(1.5px 1.5px at 82% 55%, rgba(255, 255, 255, 0.9), transparent 50%),
-    radial-gradient(2px 2px at 15% 58%, rgba(255, 255, 255, 0.95), transparent 50%),
-    radial-gradient(1.5px 1.5px at 45% 18%, rgba(255, 255, 255, 0.85), transparent 50%),
-    radial-gradient(2px 2px at 75% 80%, rgba(255, 255, 255, 0.9), transparent 50%),
-    radial-gradient(1.5px 1.5px at 28% 48%, rgba(255, 255, 255, 0.85), transparent 50%),
-    radial-gradient(2px 2px at 55% 85%, rgba(255, 255, 255, 0.95), transparent 50%),
-    radial-gradient(1.5px 1.5px at 88% 38%, rgba(255, 255, 255, 0.85), transparent 50%);
+    radial-gradient(2.5px 2.5px at 20% 30%, var(--j-text-on-dark), transparent 50%),
+    radial-gradient(2px 2px at 68% 20%, var(--j-text-on-dark), transparent 50%),
+    radial-gradient(2.5px 2.5px at 62% 68%, var(--j-text-on-dark), transparent 50%),
+    radial-gradient(2px 2px at 35% 72%, color-mix(in oklab, var(--j-text-on-dark) 95%, transparent), transparent 50%),
+    radial-gradient(2.5px 2.5px at 48% 42%, var(--j-text-on-dark), transparent 50%),
+    radial-gradient(1.5px 1.5px at 82% 55%, color-mix(in oklab, var(--j-text-on-dark) 90%, transparent), transparent 50%),
+    radial-gradient(2px 2px at 15% 58%, color-mix(in oklab, var(--j-text-on-dark) 95%, transparent), transparent 50%),
+    radial-gradient(1.5px 1.5px at 45% 18%, color-mix(in oklab, var(--j-text-on-dark) 85%, transparent), transparent 50%),
+    radial-gradient(2px 2px at 75% 80%, color-mix(in oklab, var(--j-text-on-dark) 90%, transparent), transparent 50%),
+    radial-gradient(1.5px 1.5px at 28% 48%, color-mix(in oklab, var(--j-text-on-dark) 85%, transparent), transparent 50%),
+    radial-gradient(2px 2px at 55% 85%, color-mix(in oklab, var(--j-text-on-dark) 95%, transparent), transparent 50%),
+    radial-gradient(1.5px 1.5px at 88% 38%, color-mix(in oklab, var(--j-text-on-dark) 85%, transparent), transparent 50%);
 }
 
 /* bottom ripple arcs */
@@ -188,7 +188,7 @@
   display: block;
   height: 14px;
   border-radius: 999px;
-  border: 1px solid rgba(var(--j-violet-rgb), 0.26);
+  border: 1px solid rgba(var(--j-accent-rgb), 0.26);
   filter: blur(1px);
   animation: rippleMove 4.5s ease-in-out infinite;
 }
@@ -296,5 +296,16 @@
 
   .ripples span:nth-child(3) {
     width: 200px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aura,
+  .portal,
+  .portal::before,
+  .portal::after,
+  .core::after,
+  .ripples span {
+    animation: none;
   }
 }

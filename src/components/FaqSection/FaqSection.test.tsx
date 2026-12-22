@@ -58,11 +58,10 @@ describe("FaqSection", () => {
 
   it("accepts custom section heading from Sanity", () => {
     render(
-      <FaqSection items={FAQ_ITEMS} sectionTag="✦ Questions" heading="your questions answered" />,
+      <FaqSection items={FAQ_ITEMS} heading="your questions answered" />,
     );
 
     expect(screen.getByText("your questions answered")).toBeInTheDocument();
-    expect(screen.getByText("✦ Questions")).toBeInTheDocument();
   });
 
   it("renders JSON-LD structured data", () => {

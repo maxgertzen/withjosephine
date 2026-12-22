@@ -17,7 +17,7 @@ describe("AuthedLayout", () => {
       "href",
       "/#readings",
     );
-    expect(within(nav).getByRole("link", { name: "Book a Reading" })).toHaveAttribute(
+    expect(within(nav).getByRole("link", { name: "Book a reading" })).toHaveAttribute(
       "href",
       "/#readings",
     );

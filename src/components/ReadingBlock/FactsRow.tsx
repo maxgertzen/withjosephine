@@ -1,9 +1,9 @@
 import type { ReadingFact, ReadingFactsLayout } from "@/data/defaults";
+import { mutedLabelClasses } from "@/lib/textStyles";
 import { mergeClasses } from "@/lib/utils";
 
 import { factRows } from "./factRows";
 
-const LABEL_CLASSES = "font-body uppercase text-[0.68rem] tracking-[0.18em] text-j-text-muted";
 const VALUE_CLASSES = "m-0 font-display italic text-[1.15rem] leading-[1.2] text-j-text";
 const FRAME_CLASSES = "border-y border-j-border-subtle divide-y divide-j-border-subtle";
 
@@ -26,7 +26,7 @@ function FactsGrid({ facts, rows, className }: { facts: ReadingFact[]; rows: num
               style={{ flexBasis: cellWidth }}
               className="flex min-w-0 shrink-0 grow-0 flex-col gap-1 px-1 py-3.5 text-center"
             >
-              <dt className={LABEL_CLASSES}>{fact.label}</dt>
+              <dt className={mutedLabelClasses}>{fact.label}</dt>
               <dd className={VALUE_CLASSES}>{fact.value}</dd>
             </div>
           ))}
@@ -41,7 +41,7 @@ function FactsList({ facts, className }: { facts: ReadingFact[]; className?: str
     <dl className={mergeClasses(FRAME_CLASSES, "mb-0", className)}>
       {facts.map((fact, index) => (
         <div key={index} className="flex items-baseline justify-between gap-4 px-1 py-3">
-          <dt className={LABEL_CLASSES}>{fact.label}</dt>
+          <dt className={mutedLabelClasses}>{fact.label}</dt>
           <dd className={mergeClasses(VALUE_CLASSES, "text-right")}>{fact.value}</dd>
         </div>
       ))}

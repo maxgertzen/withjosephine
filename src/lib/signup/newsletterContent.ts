@@ -16,7 +16,7 @@ export function shownNewsletterWords(stored: Partial<NewsletterContent> | null |
 }
 
 export function newsletterConsentWords(content: NewsletterContent): NewsletterConsentWords {
-  return pick(content, ["consentText", "privacyLinkText"]);
+  return pick(content, ["consentText", "privacyLinkText", "tickNeeded"]);
 }
 
 export function newsletterBlockWords(content: NewsletterContent) {

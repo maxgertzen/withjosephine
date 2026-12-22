@@ -18,11 +18,11 @@ const mockFetchLandingPage = vi.mocked(fetchLandingPagePublished);
 function landingPage(overrides: Partial<SanityLandingPage> = {}): SanityLandingPage {
   return {
     hero: { tagline: "Tag", introGreeting: "Hi", introBody: "Body", ctaText: "CTA" },
-    about: { sectionTag: "Tag", heading: "H", imageUrl: "/img.jpg", paragraphs: [], signoff: "J" },
-    howItWorks: { sectionTag: "Tag", heading: "H", steps: [] },
-    readingsSection: { sectionTag: "Tag", heading: "H", subheading: "Sub" },
-    testimonialsSection: { sectionTag: "Tag", heading: "H" },
-    contactSection: { sectionTag: "Tag", heading: "H", description: "D", submitText: "Send" },
+    about: { heading: "H", imageUrl: "/img.jpg", paragraphs: [], signoff: "J" },
+    howItWorks: { heading: "H", steps: [] },
+    readingsSection: { heading: "H", subheading: "Sub" },
+    testimonialsSection: { heading: "H" },
+    contactSection: { heading: "H", description: "D", submitText: "Send" },
     ...overrides,
   };
 }

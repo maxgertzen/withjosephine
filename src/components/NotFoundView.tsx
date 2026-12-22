@@ -1,23 +1,18 @@
 import { Button } from "@/components/Button";
 import { Portal } from "@/components/Portal";
 import type { SanityNotFoundPage } from "@/lib/sanity/types";
-import { eyebrowClasses } from "@/lib/textStyles";
 
 type NotFoundViewProps = {
   content: SanityNotFoundPage;
 };
 
 export function NotFoundView({ content }: NotFoundViewProps) {
-  const { tag, heading, description, buttonText } = content;
+  const { heading, description, buttonText } = content;
 
   return (
     <div className="relative min-h-screen bg-j-cream flex flex-col items-center justify-center px-6 text-center overflow-hidden">
       <div className="relative z-10 flex flex-col items-center">
         <Portal />
-
-        <span className={`${eyebrowClasses} block mb-4 mt-8`}>
-          {tag}
-        </span>
 
         <h1 className="font-display text-[clamp(2.5rem,6vw,4rem)] font-light italic text-j-text-heading leading-tight">
           {heading}
