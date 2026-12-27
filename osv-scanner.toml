@@ -164,3 +164,33 @@ reason = "Sanity tooling only (@sanity/cli 5 in studio; @sanity/cli 6, @sanity/e
 id = "GHSA-xm6h-2993-3ch9"
 ignoreUntil = 2027-02-28
 reason = "Sanity tooling only (@sanity/cli 5 in studio; @sanity/cli 6, @sanity/export and skills in the app lockfile), on archives we create; the Worker never loads tar. tar 8 is a rewrite these versions cannot use. Fix: sanity 7 / @sanity/cli 8."
+
+[[IgnoredVulns]]
+id = "GHSA-42h4-gpjh-8xhf"
+ignoreUntil = 2027-02-28
+reason = "The Worker loads domutils only through html-to-text, which calls parseDocument on our own email templates and none of the affected functions; other paths are dev tooling. Fix needs domutils 4, a major bump upstream."
+
+[[IgnoredVulns]]
+id = "GHSA-5pwf-qwq7-cwxj"
+ignoreUntil = 2027-02-28
+reason = "The Worker loads domutils only through html-to-text, which calls parseDocument on our own email templates and none of the affected functions; other paths are dev tooling. Fix needs domutils 4, a major bump upstream."
+
+[[IgnoredVulns]]
+id = "GHSA-67qx-9g9r-35qr"
+ignoreUntil = 2027-02-28
+reason = "The Worker loads domutils only through html-to-text, which calls parseDocument on our own email templates and none of the affected functions; other paths are dev tooling. Fix needs domutils 4, a major bump upstream."
+
+[[IgnoredVulns]]
+id = "GHSA-f3vc-4w2g-4762"
+ignoreUntil = 2027-02-28
+reason = "The Worker loads domutils only through html-to-text, which calls parseDocument on our own email templates and none of the affected functions; other paths are dev tooling. Fix needs domutils 4, a major bump upstream."
+
+[[IgnoredVulns]]
+id = "GHSA-pvqx-4ghw-x6gp"
+ignoreUntil = 2027-02-28
+reason = "The Worker loads domutils only through html-to-text, which calls parseDocument on our own email templates and none of the affected functions; other paths are dev tooling. Fix needs domutils 4, a major bump upstream."
+
+[[IgnoredVulns]]
+id = "GHSA-qx47-vpjg-465w"
+ignoreUntil = 2027-02-28
+reason = "The Worker loads domutils only through html-to-text, which calls parseDocument on our own email templates and none of the affected functions; other paths are dev tooling. Fix needs domutils 4, a major bump upstream."
