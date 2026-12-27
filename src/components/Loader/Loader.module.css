@@ -1,5 +1,5 @@
 /* Celestial loader — shooting star tracing a circular orbit.
-   Tokens consumed from :root: --j-accent-rgb, --j-accent-light-rgb. */
+   Tokens consumed from :root: --j-accent-rgb, --j-accent-light. */
 
 .root {
   --jl-size: 56px;
@@ -28,7 +28,7 @@
     rgba(var(--j-accent-rgb), 0) 180deg,
     rgba(var(--j-accent-rgb), 0.35) 280deg,
     rgba(var(--j-accent-rgb), 0.8) 330deg,
-    rgba(var(--j-accent-light-rgb), 1) calc(360deg - var(--jl-gap)),
+    var(--j-accent-light) calc(360deg - var(--jl-gap)),
     transparent calc(360deg - var(--jl-gap) + 0.1deg),
     transparent 360deg
   );
@@ -56,7 +56,7 @@
   height: calc(var(--jl-size) * var(--jl-star-scale));
   transform: translate(10%, 42%);
   color: var(--j-accent-light);
-  filter: drop-shadow(0 0 1.5px rgba(var(--j-accent-light-rgb), 1))
+  filter: drop-shadow(0 0 1.5px var(--j-accent-light))
     drop-shadow(0 0 3px rgba(var(--j-accent-rgb), 0.85))
     drop-shadow(0 0 7px rgba(var(--j-accent-rgb), 0.5));
 }

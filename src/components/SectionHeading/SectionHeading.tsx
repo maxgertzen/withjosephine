@@ -1,8 +1,6 @@
-import { eyebrowClasses } from "@/lib/textStyles";
 import { mergeClasses } from "@/lib/utils";
 
 interface SectionHeadingProps {
-  tag?: string;
   heading: string;
   subheading?: string;
   as?: "h1" | "h2" | "h3";
@@ -11,7 +9,6 @@ interface SectionHeadingProps {
 }
 
 export function SectionHeading({
-  tag,
   heading,
   subheading,
   as: HeadingTag = "h2",
@@ -20,11 +17,6 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <div className={mergeClasses(align === "center" ? "text-center" : "text-left", className)}>
-      {tag && (
-        <span className={`${eyebrowClasses} block mb-4`}>
-          {tag}
-        </span>
-      )}
       <HeadingTag className="font-display text-[clamp(2rem,5vw,3.2rem)] font-light italic text-j-text-heading leading-tight">
         {heading}
       </HeadingTag>

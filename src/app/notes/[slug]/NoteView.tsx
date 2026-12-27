@@ -7,6 +7,7 @@ import { StarMark } from "@/components/Notes/StarMark";
 import { PortraitAvatar } from "@/components/PortraitAvatar";
 import { NOTES_PATH } from "@/lib/notes/notes";
 import type { NoteBodyBlock, NoteSummary } from "@/lib/notes/types";
+import { goldLabelClasses } from "@/lib/textStyles";
 
 export type NoteEnding = {
   leadIn?: string;
@@ -74,7 +75,7 @@ function EndCard({ ending, slug }: { ending: NoteEnding; slug: string }) {
 function MoreNotes({ moreNotes, slug }: { moreNotes: MoreNotesProps; slug: string }) {
   return (
     <nav aria-label={moreNotes.label} className="flex flex-col">
-      <p className="m-0 mb-1 font-body text-[0.8125rem] font-medium uppercase tracking-[0.18em] text-j-text-gold">
+      <p className={`m-0 mb-1 font-medium ${goldLabelClasses}`}>
         {moreNotes.label}
       </p>
       {moreNotes.notes.map((note) => (
@@ -95,7 +96,7 @@ function MoreNotes({ moreNotes, slug }: { moreNotes: MoreNotesProps; slug: strin
           href={NOTES_PATH}
           className="flex min-h-11 items-center border-t border-j-border-subtle py-4 font-body text-[0.9375rem] font-medium text-j-text-gold hover:underline"
         >
-          {moreNotes.seeAll}&nbsp;&#8250;
+          {moreNotes.seeAll}
         </Link>
       ) : null}
     </nav>
@@ -122,9 +123,9 @@ export function NoteView({
       <article>
         <Link
           href={NOTES_PATH}
-          className="inline-flex min-h-11 items-center font-body text-sm font-medium tracking-[0.02em] text-j-text-gold hover:underline"
+          className="inline-flex min-h-11 items-center font-body text-sm font-medium text-j-text-gold hover:underline"
         >
-          &#8249;&nbsp; {backLabel}
+          {backLabel}
         </Link>
         <h1 className="mt-6 mb-0 font-display italic font-semibold text-[2rem] leading-[1.15] text-j-text-heading [text-wrap:balance] md:text-[2.75rem]">
           {title}

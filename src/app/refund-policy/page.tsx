@@ -16,14 +16,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RefundPolicyPage() {
-  const { doc, tag, title, lastUpdated } = await resolveLegalPage(
+  const { doc, title, lastUpdated } = await resolveLegalPage(
     SLUG,
     fallback,
     fetchLegalPageFresh,
   );
 
   return (
-    <LegalPageLayout tag={tag} title={title} lastUpdated={lastUpdated}>
+    <LegalPageLayout title={title} lastUpdated={lastUpdated}>
       {doc?.body?.length ? <PortableTextContent value={doc.body} /> : <FallbackBody />}
     </LegalPageLayout>
   );

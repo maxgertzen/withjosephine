@@ -83,14 +83,14 @@ describe("BookingPageShell", () => {
     expect(container.querySelector(".bg-j-cream")).toBeFalsy();
   });
 
-  it("renders an aria-hidden inner gold border guard", () => {
+  it("frames the card once, with no inner gold border", () => {
     const { container } = render(
       <BookingPageShell nav={{}} backHref="/back" {...READING}>
         <p>x</p>
       </BookingPageShell>,
     );
-    const guard = container.querySelector('[aria-hidden="true"].border-j-border-gold');
-    expect(guard).toBeTruthy();
+    expect(container.querySelector("article")).toHaveClass("border-j-blush");
+    expect(container.querySelector(".border-j-border-gold")).toBeNull();
   });
 
   it("renders a supplied price line in place of the reading price", () => {

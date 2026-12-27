@@ -4,24 +4,19 @@ import { ContactEmailLink } from "@/components/ContactEmailLink";
 import { UNDER_CONSTRUCTION_PAGE_DEFAULTS } from "@/data/defaults";
 import { withNonBlankOverrides } from "@/lib/content/nonBlank";
 import type { SanityUnderConstructionPage } from "@/lib/sanity/types";
-import { eyebrowClasses } from "@/lib/textStyles";
 
 interface UnderConstructionProps {
   content?: SanityUnderConstructionPage | null;
 }
 
 export function UnderConstruction({ content }: UnderConstructionProps) {
-  const { tag, heading, description, imageUrl, imageAlt, contactText } = withNonBlankOverrides(
+  const { heading, description, imageUrl, imageAlt, contactText } = withNonBlankOverrides(
     UNDER_CONSTRUCTION_PAGE_DEFAULTS,
     content,
   );
 
   return (
     <div className="min-h-screen bg-j-cream flex flex-col items-center justify-center px-6 py-16 text-center">
-      <span className={`${eyebrowClasses} block mb-4`}>
-        {tag}
-      </span>
-
       <h1 className="font-display text-[clamp(2.5rem,6vw,4rem)] font-light italic text-j-text-heading leading-tight">
         {heading}
       </h1>

@@ -1,6 +1,7 @@
 import { deriveBookingFormViewProps } from "@/app/book/[readingId]/deriveBookingFormViewProps";
 import { toHomePageViewProps } from "@/app/homePageViewProps";
 import { type ReadingCardProps, readingCardProps } from "@/components/ReadingCard";
+import type { MappedTestimonial } from "@/lib/sanity/mappers";
 import type { SanityBookingForm, SanityLandingPage, SanityReading } from "@/lib/sanity/types";
 
 import type { ReadingBlockPreviewProps } from "./ReadingBlockPreview";
@@ -110,3 +111,27 @@ export function fieldMapBlockProps(): ReadingBlockPreviewProps {
   if (!props) throw new Error("field map fixture did not produce booking page props");
   return { block: props.readingBlock, sections: [...props.sections.aboveForm, ...props.sections.belowForm] };
 }
+
+const landingPageField = (section: string, studioTitle: string, field: string) =>
+  fieldLabel(`Landing Page › ${section}`, studioTitle, field);
+
+export const FIELD_MAP_HERO: SanityLandingPage["hero"] = {
+  tagline: landingPageField("Hero Section", "Tagline", "hero.tagline"),
+  introGreeting: landingPageField("Hero Section", "Intro Greeting", "hero.introGreeting"),
+  introBody: landingPageField("Hero Section", "Intro Body", "hero.introBody"),
+  ctaText: landingPageField("Hero Section", "CTA Button Text", "hero.ctaText"),
+  howItWorksLinkText: landingPageField("Hero Section", "Link next to the button", "hero.howItWorksLinkText"),
+};
+
+export const FIELD_MAP_TESTIMONIALS_SECTION: SanityLandingPage["testimonialsSection"] = {
+  heading: landingPageField("Testimonials Section", "Heading", "testimonialsSection.heading"),
+  moreLabel: `${landingPageField("Testimonials Section", "Link that shows the rest", "testimonialsSection.moreLabel")} ({count})`,
+  lessLabel: landingPageField("Testimonials Section", "Link that hides them again", "testimonialsSection.lessLabel"),
+};
+
+export const FIELD_MAP_TESTIMONIALS: MappedTestimonial[] = [1, 2, 3].map((index) => ({
+  id: index,
+  quote: fieldLabel("Testimonials", `Testimonial ${index} quote`, "quote"),
+  name: fieldLabel("Testimonials", `Testimonial ${index} name`, "name"),
+  detail: fieldLabel("Testimonials", `Testimonial ${index} detail`, "detail"),
+}));

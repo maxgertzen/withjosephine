@@ -9,6 +9,7 @@ export const underConstructionPage = defineType({
       name: "tag",
       title: "Tag",
       type: "string",
+      hidden: true,
       initialValue: "✦ Something Beautiful is Coming",
     }),
     defineField({
@@ -23,7 +24,7 @@ export const underConstructionPage = defineType({
       type: "text",
       rows: 2,
       initialValue:
-        "Coming soon — a space for soul readings, birth charts, and Akashic records.",
+        "Coming soon: a space for soul readings, birth charts, and Akashic records.",
     }),
     defineField({
       name: "image",

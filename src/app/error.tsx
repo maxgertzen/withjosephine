@@ -4,7 +4,6 @@ import { useEffect } from "react";
 
 import { Button } from "@/components/Button";
 import { captureException } from "@/lib/sentry-client";
-import { eyebrowClasses } from "@/lib/textStyles";
 
 export default function ErrorPage({
   error,
@@ -21,10 +20,6 @@ export default function ErrorPage({
   return (
     <div className="relative min-h-screen bg-j-cream flex flex-col items-center justify-center px-6 text-center">
       <div className="flex flex-col items-center max-w-md">
-        <span className={`${eyebrowClasses} block mb-4`}>
-          ✦ Something Went Wrong
-        </span>
-
         <h1 className="font-display text-[clamp(2rem,5vw,3.2rem)] font-light italic text-j-text-heading leading-tight">
           an unexpected error occurred
         </h1>
@@ -36,7 +31,7 @@ export default function ErrorPage({
         <div className="mt-8 flex gap-4">
           <Button onClick={reset}>Try Again</Button>
           <Button href="/" variant="ghost">
-            Return Home
+            Return home
           </Button>
         </div>
       </div>

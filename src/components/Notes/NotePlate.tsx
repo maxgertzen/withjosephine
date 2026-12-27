@@ -97,7 +97,7 @@ export function NotePlate({ plate }: { plate: NotePlateValue }) {
 
   return (
     <aside className="my-8 rounded-[16px] border border-j-border-subtle bg-j-ivory px-5 py-6 shadow-j-soft">
-      <p className="m-0 mb-3 font-body text-xs font-semibold uppercase leading-[1.4] tracking-[0.18em] text-j-text-gold">
+      <p className="m-0 mb-3 font-body text-xs font-semibold leading-[1.4] text-j-text-gold">
         {plate.label}
       </p>
       {filled.length === 2 ? (

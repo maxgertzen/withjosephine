@@ -8,6 +8,7 @@ import { type Overrides, withNonBlankOverrides } from "@/lib/content/nonBlank";
 import type { NotesLink } from "@/lib/notes/notes";
 import { sanityImageUrl } from "@/lib/sanity/imageUrl";
 import type { MappedSocialLink } from "@/lib/sanity/mappers";
+import { mutedLabelClasses, smallLabelClasses } from "@/lib/textStyles";
 import { mergeClasses } from "@/lib/utils";
 
 import { NewsletterSlot } from "./NewsletterContext";
@@ -48,17 +49,17 @@ export function Footer({ content, socialLinks, notesLink, className, showNewslet
           <Link
             key={link.href}
             href={link.href}
-            className={`font-body text-xs tracking-wide ${FOOTER_LINK_CLASSES}`}
+            className={`${smallLabelClasses} ${FOOTER_LINK_CLASSES}`}
           >
             {link.label}
           </Link>
         ))}
       </nav>
 
-      <p className="text-[0.72rem] text-j-text-muted tracking-[0.06em] opacity-60 font-body">
+      <p className={`${mutedLabelClasses} opacity-80`}>
         &copy; {new Date().getFullYear()} {copyrightText}
       </p>
-      <p className="text-[0.68rem] text-j-text-muted tracking-[0.06em] opacity-40 font-body mt-2">
+      <p className={`${mutedLabelClasses} opacity-80 mt-2`}>
         Built by{" "}
         <a
           href="https://maxgertzen.com"

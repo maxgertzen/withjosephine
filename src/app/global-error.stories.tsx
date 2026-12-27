@@ -71,7 +71,7 @@ function GlobalErrorRender() {
         <p>We&apos;re sorry for the inconvenience. Please try again or return to the homepage.</p>
         <div className="actions">
           <button type="button">Try Again</button>
-          <a href="/">Return Home</a>
+          <a href="/">Return home</a>
         </div>
       </div>
     </div>

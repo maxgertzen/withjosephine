@@ -67,10 +67,10 @@ export type SanityHero = {
   introGreeting: string;
   introBody: string;
   ctaText: string;
+  howItWorksLinkText?: string;
 };
 
 export type SanityAbout = {
-  sectionTag: string;
   heading: string;
   imageUrl: string;
   paragraphs: string[];
@@ -78,7 +78,6 @@ export type SanityAbout = {
 };
 
 export type SanityHowItWorks = {
-  sectionTag: string;
   heading: string;
   steps: { title: string; description: string }[];
 };
@@ -90,11 +89,11 @@ export type SanityLandingPage = {
   howItWorks: SanityHowItWorks;
   readingsSection: Partial<ReadingsSectionContent>;
   testimonialsSection: {
-    sectionTag: string;
     heading: string;
+    moreLabel?: string;
+    lessLabel?: string;
   };
   contactSection: {
-    sectionTag: string;
     heading: string;
     description: string;
     submitText: string;
@@ -291,7 +290,6 @@ export type SanityTheme = {
 };
 
 export type SanityUnderConstructionPage = {
-  tag: string;
   heading: string;
   description: string;
   imageUrl?: string;
@@ -301,7 +299,6 @@ export type SanityUnderConstructionPage = {
 };
 
 export type SanityNotFoundPage = {
-  tag: string;
   heading: string;
   description: string;
   buttonText: string;
@@ -417,7 +414,6 @@ export type SanityLegalPage = {
   _id: string;
   title: string;
   slug: string;
-  tag?: string;
   lastUpdated: string;
   body: SanityPortableTextBlock[];
   seo?: Pick<SanitySeo, "metaTitle" | "metaDescription">;

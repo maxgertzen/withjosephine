@@ -15,11 +15,12 @@ import { jsonPost } from "@/lib/http/jsonPost";
 import { SIGNUP_API_ROUTE } from "@/lib/http/routes";
 import { useTurnstileChallenge } from "@/lib/intake/useTurnstileChallenge";
 import type { SignupRequest } from "@/lib/signup/signupRequest";
+import { focusRingClasses } from "@/lib/textStyles";
 import { mergeClasses } from "@/lib/utils";
 
 type FormStatus = "idle" | "sending" | "sent";
 
-type Problem = keyof Pick<SignupFormWords, "invalidEmail" | "failed">;
+type Problem = keyof Pick<SignupFormWords, "invalidEmail" | "failed"> | "tickNeeded";
 
 export type EmailSignupFormProps = {
   words: SignupFormWords;
@@ -40,26 +41,25 @@ const ON_LIGHT_TEXT = {
 const UNDERLINE_ROW = "flex w-full items-center gap-3 border-b";
 const UNDERLINE_INPUT = "min-h-12 min-w-0 flex-1 border-0 bg-transparent px-0.5 font-body text-base focus:outline-none";
 const UNDERLINE_BUTTON =
-  "flex max-w-[50%] shrink-0 items-center gap-2 px-0 py-2 text-right text-[0.78rem] font-medium tracking-[0.16em] disabled:opacity-40";
+  "flex max-w-[50%] shrink-0 items-center gap-2 px-0 py-2 text-right text-[0.9375rem] font-medium disabled:opacity-40";
 
 const LOOK = {
   pill: {
     row: "flex w-full flex-col gap-2",
-    input:
-      "min-h-12 w-full rounded-full border border-j-border-subtle bg-white/70 px-5 font-body text-base text-j-text placeholder:text-j-text-muted focus:border-j-text-gold focus:outline-none aria-invalid:border-red-700",
+    input: `min-h-12 w-full rounded-full border border-j-border-subtle bg-white/70 px-5 font-body text-base text-j-text placeholder:text-j-text-muted focus:border-j-text-gold ${focusRingClasses} aria-invalid:border-red-700`,
     buttonVariant: "primary",
     button: "min-h-12 w-full break-words",
     ...ON_LIGHT_TEXT,
   },
   underline: {
-    row: `${UNDERLINE_ROW} border-j-deep focus-within:border-j-text-gold has-[input[aria-invalid=true]]:border-red-700!`,
+    row: `${UNDERLINE_ROW} border-j-deep focus-within:shadow-[0_1px_0_var(--j-deep)] has-[input[aria-invalid=true]]:border-red-700!`,
     input: `${UNDERLINE_INPUT} text-j-text placeholder:text-j-text-muted`,
     buttonVariant: "ghost",
     button: `${UNDERLINE_BUTTON} text-j-deep disabled:hover:text-j-deep`,
     ...ON_LIGHT_TEXT,
   },
   "underline-on-dark": {
-    row: `${UNDERLINE_ROW} border-j-text-on-dark/55 focus-within:border-j-text-gold-lg has-[input[aria-invalid=true]]:border-red-300!`,
+    row: `${UNDERLINE_ROW} border-j-text-on-dark/55 focus-within:border-j-text-gold-lg focus-within:shadow-[0_1px_0_var(--j-text-gold-lg)] has-[input[aria-invalid=true]]:border-red-300!`,
     input: `${UNDERLINE_INPUT} text-j-text-on-dark placeholder:text-j-text-on-dark/55`,
     buttonVariant: "ghost",
     button: `${UNDERLINE_BUTTON} text-j-text-gold-lg hover:text-j-text-on-dark focus-visible:outline-j-text-on-dark disabled:hover:text-j-text-gold-lg`,
@@ -90,6 +90,10 @@ export function EmailSignupForm({ words, newsletter, look = "pill", buttonKey, c
       setProblem("invalidEmail");
       return;
     }
+    if (newsletter?.box === "required" && !newsletterTicked) {
+      setProblem("tickNeeded");
+      return;
+    }
     setStatus("sending");
     const turnstileToken = turnstile.turnstileRequired ? await turnstile.requestFreshToken() : "";
     const request: SignupRequest = {
@@ -113,7 +117,8 @@ export function EmailSignupForm({ words, newsletter, look = "pill", buttonKey, c
   }
 
   const sending = status === "sending";
-  const submitOff = sending || (newsletter?.box === "required" && !newsletterTicked);
+  const tickProblem = problem === "tickNeeded";
+  const messages = { ...words, tickNeeded: newsletter?.consent.tickNeeded };
 
   return (
     <form
@@ -141,19 +146,20 @@ export function EmailSignupForm({ words, newsletter, look = "pill", buttonKey, c
           aria-describedby={problem ? problemId : undefined}
           className={LOOK[look].input}
         />
-        <Button type="submit" variant={LOOK[look].buttonVariant} className={LOOK[look].button} disabled={submitOff}>
+        <Button type="submit" variant={LOOK[look].buttonVariant} className={LOOK[look].button} disabled={sending}>
           {sending ? words.sending : words.submit}
-          {LOOK[look].buttonVariant === "ghost" ? <span aria-hidden="true">→</span> : null}
         </Button>
       </div>
       {newsletter === null ? null : (
-      <label className={mergeClasses("flex items-start gap-3 font-body text-[0.82rem] leading-snug", LOOK[look].consent)}>
+      <label className={mergeClasses("flex items-start gap-3 font-body text-[0.875rem] leading-snug", LOOK[look].consent)}>
         <input
           type="checkbox"
           name="newsletter"
           checked={newsletterTicked}
           onChange={(event) => setNewsletterTicked(event.target.checked)}
           disabled={sending}
+          aria-invalid={tickProblem}
+          aria-describedby={tickProblem ? problemId : undefined}
           className={mergeClasses("mt-0.5 h-4 w-4 shrink-0", LOOK[look].checkbox)}
         />
         <span>
@@ -166,7 +172,7 @@ export function EmailSignupForm({ words, newsletter, look = "pill", buttonKey, c
       )}
       {problem ? (
         <p id={problemId} role="alert" className={LOOK[look].error}>
-          {words[problem]}
+          {messages[problem]}
         </p>
       ) : null}
       <InvisibleTurnstile challenge={turnstile} />

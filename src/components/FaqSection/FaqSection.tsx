@@ -6,19 +6,18 @@ import { useState } from "react";
 import { AnimatedCollapse } from "@/components/AnimatedCollapse";
 import { JsonLd } from "@/components/JsonLd/JsonLd";
 import { SectionHeading } from "@/components/SectionHeading";
+import { homeSectionPaddingClasses } from "@/lib/layoutStyles";
 import type { MappedFaqItem } from "@/lib/sanity/mappers";
 import { goldLinkClasses } from "@/lib/textStyles";
 
 interface FaqSectionProps {
   items: MappedFaqItem[];
-  sectionTag?: string;
   heading?: string;
   nonce?: string;
 }
 
 export function FaqSection({
   items,
-  sectionTag = "\u2726 FAQ",
   heading = "frequently asked questions",
   nonce,
 }: FaqSectionProps) {
@@ -44,8 +43,8 @@ export function FaqSection({
   };
 
   return (
-    <section id="faq" className="py-24 px-6">
-      <SectionHeading tag={sectionTag} heading={heading} />
+    <section id="faq" className={homeSectionPaddingClasses}>
+      <SectionHeading heading={heading} />
 
       <JsonLd data={jsonLd} nonce={nonce} />
 
@@ -96,7 +95,7 @@ export function FaqSection({
                       data-mp-target={item.noteLink.slug}
                       className={`font-body text-[0.9375rem] font-medium ${goldLinkClasses}`}
                     >
-                      {item.noteLink.label}&nbsp;&#8250;
+                      {item.noteLink.label}
                     </Link>
                   </p>
                 ) : null}

@@ -21,7 +21,13 @@ export const landingPage = defineType({
         defineField({ name: "tagline", title: "Tagline", type: "string", description: 'e.g. "Astrologer + Akashic Record Reader"' }),
         defineField({ name: "introGreeting", title: "Intro Greeting", type: "string", description: "e.g. \"Hi, I'm Josephine.\"" }),
         defineField({ name: "introBody", title: "Intro Body", type: "text", rows: 4 }),
-        defineField({ name: "ctaText", title: "CTA Button Text", type: "string", initialValue: "Explore Readings" }),
+        defineField({ name: "ctaText", title: "CTA Button Text", type: "string", initialValue: "Explore readings" }),
+        defineField({
+          name: "howItWorksLinkText",
+          title: "Link next to the button",
+          type: "string",
+          description: "The small link beside the main button. Tapping it takes visitors down to the How it works part of the page.",
+        }),
       ],
     }),
     defineField({
@@ -29,7 +35,7 @@ export const landingPage = defineType({
       title: "About Section",
       type: "object",
       fields: [
-        defineField({ name: "sectionTag", title: "Section Tag", type: "string", initialValue: "✦ About" }),
+        defineField({ name: "sectionTag", title: "Section Tag", type: "string", initialValue: "✦ About", hidden: true }),
         defineField({ name: "heading", title: "Heading", type: "string", initialValue: "who i am + what this is" }),
         defineField({ name: "image", title: "Image", type: "image" }),
         defineField({
@@ -46,7 +52,7 @@ export const landingPage = defineType({
       title: "How It Works Section",
       type: "object",
       fields: [
-        defineField({ name: "sectionTag", title: "Section Tag", type: "string", initialValue: "✦ Process" }),
+        defineField({ name: "sectionTag", title: "Section Tag", type: "string", initialValue: "✦ Process", hidden: true }),
         defineField({ name: "heading", title: "Heading", type: "string", initialValue: "how it works" }),
         defineField({
           name: "steps",
@@ -70,7 +76,7 @@ export const landingPage = defineType({
       title: "Readings Section",
       type: "object",
       fields: [
-        defineField({ name: "sectionTag", title: "Section Tag", type: "string", initialValue: "✦ Offerings" }),
+        defineField({ name: "sectionTag", title: "Section Tag", type: "string", initialValue: "✦ Offerings", hidden: true }),
         defineField({ name: "heading", title: "Heading", type: "string", initialValue: "readings" }),
         defineField({ name: "subheading", title: "Subheading", type: "string" }),
         ...READING_CARD_LABEL_FIELDS.map(({ name, title, description }) =>
@@ -89,8 +95,22 @@ export const landingPage = defineType({
       title: "Testimonials Section",
       type: "object",
       fields: [
-        defineField({ name: "sectionTag", title: "Section Tag", type: "string", initialValue: "✦ Kind Words" }),
+        defineField({ name: "sectionTag", title: "Section Tag", type: "string", initialValue: "✦ Kind Words", hidden: true }),
         defineField({ name: "heading", title: "Heading", type: "string", initialValue: "what others have said" }),
+        defineField({
+          name: "moreLabel",
+          title: "Link that shows the rest",
+          type: "string",
+          initialValue: "Read {count} more from clients",
+          description: "The homepage shows two kind words first. This link opens the rest. {count} becomes how many more there are.",
+        }),
+        defineField({
+          name: "lessLabel",
+          title: "Link that hides them again",
+          type: "string",
+          initialValue: "Show fewer",
+          description: "Takes the place of the link above once the rest are open. Tapping it hides them again.",
+        }),
       ],
     }),
     defineField({
@@ -98,10 +118,10 @@ export const landingPage = defineType({
       title: "Contact Section",
       type: "object",
       fields: [
-        defineField({ name: "sectionTag", title: "Section Tag", type: "string", initialValue: "✦ Get in Touch" }),
+        defineField({ name: "sectionTag", title: "Section Tag", type: "string", initialValue: "✦ Get in Touch", hidden: true }),
         defineField({ name: "heading", title: "Heading", type: "string", initialValue: "i'd love to hear from you" }),
         defineField({ name: "description", title: "Description", type: "text", rows: 3 }),
-        defineField({ name: "submitText", title: "Submit Button Text", type: "string", initialValue: "Send Message" }),
+        defineField({ name: "submitText", title: "Submit Button Text", type: "string", initialValue: "Send message" }),
         defineField({
           name: "successHeading",
           title: "Success State Heading",

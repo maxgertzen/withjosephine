@@ -10,7 +10,7 @@ import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { useLockBodyScroll } from "@/hooks/useLockBodyScroll";
 import { useScrolled } from "@/hooks/useScrolled";
 import { withNonBlankOverrides } from "@/lib/content/nonBlank";
-import { homeSectionAnchor } from "@/lib/http/routes";
+import { HOME_SECTION_IDS, homeSectionAnchor } from "@/lib/http/routes";
 import type { NotesLink } from "@/lib/notes/notes";
 import { mergeClasses } from "@/lib/utils";
 import { LAYER } from "@/styles/layers";
@@ -29,16 +29,14 @@ interface NavigationContent {
 
 const NAV_DEFAULTS: NavigationContent = {
   navLinks: [
-    { label: "Readings", sectionId: "readings" },
-    { label: "About", sectionId: "about" },
-    { label: "How It Works", sectionId: "how-it-works" },
-    { label: "Contact", sectionId: "contact" },
+    { label: "Readings", sectionId: HOME_SECTION_IDS.readings },
+    { label: "About", sectionId: HOME_SECTION_IDS.about },
+    { label: "How it works", sectionId: HOME_SECTION_IDS.howItWorks },
+    { label: "Contact", sectionId: HOME_SECTION_IDS.contact },
   ],
-  navCtaText: "Book a Reading",
+  navCtaText: "Book a reading",
 };
 
-const READINGS_SECTION_ID = "readings";
-const CONTACT_SECTION_ID = "contact";
 
 type NavItem = { key: string; label: string; href?: string; current?: boolean };
 
@@ -56,13 +54,13 @@ function buildNavItems(
   );
   if (!notesLink) return items;
   const notesItem: NavItem = { key: "notes", ...notesLink, current: page === "notes" };
-  const contactIndex = items.findIndex((item) => item.key === CONTACT_SECTION_ID);
+  const contactIndex = items.findIndex((item) => item.key === HOME_SECTION_IDS.contact);
   items.splice(contactIndex === -1 ? items.length : contactIndex, 0, notesItem);
   return items;
 }
 
 const DESKTOP_ITEM_CLASSES =
-  "relative text-[0.78rem] tracking-[0.12em] uppercase font-body font-medium text-j-deep after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-j-accent after:transition-transform after:duration-300 after:ease-in-out after:content-[''] hover:after:scale-x-100 focus-visible:after:scale-x-100 motion-reduce:after:transition-none";
+  "relative text-[0.875rem] font-body font-medium text-j-deep after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-j-accent after:transition-transform after:duration-300 after:ease-in-out after:content-[''] hover:after:scale-x-100 focus-visible:after:scale-x-100 motion-reduce:after:transition-none";
 const DESKTOP_CURRENT_CLASSES = "after:scale-x-100";
 const MOBILE_ITEM_CLASSES =
   "font-display text-[2.2rem] font-light italic text-j-deep transition-colors hover:text-j-midnight";
@@ -119,7 +117,7 @@ function NavCta({
     );
   }
   return (
-    <Button variant="outlined" size={size} onClick={() => onScroll(READINGS_SECTION_ID)}>
+    <Button variant="outlined" size={size} onClick={() => onScroll(HOME_SECTION_IDS.readings)}>
       {label}
     </Button>
   );
@@ -135,7 +133,7 @@ type NavigationProps = {
 export function Navigation({ content, notesLink, page = "home", className }: NavigationProps) {
   const { navLinks, navCtaText } = withNonBlankOverrides(NAV_DEFAULTS, content);
   const items = buildNavItems(navLinks, page, notesLink);
-  const ctaHref = page === "home" ? undefined : homeSectionAnchor(READINGS_SECTION_ID);
+  const ctaHref = page === "home" ? undefined : homeSectionAnchor(HOME_SECTION_IDS.readings);
   const scrolled = useScrolled();
   const [menuOpen, setMenuOpen] = useState(false);
   useLockBodyScroll(menuOpen);

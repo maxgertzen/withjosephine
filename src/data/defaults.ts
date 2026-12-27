@@ -15,6 +15,7 @@ export interface HeroContent {
   introGreeting: string;
   introBody: string;
   ctaText: string;
+  howItWorksLinkText: string;
 }
 
 export const HERO_DEFAULTS: HeroContent = {
@@ -22,7 +23,8 @@ export const HERO_DEFAULTS: HeroContent = {
   introGreeting: "Hi, I\u2019m Josephine.",
   introBody:
     "I combine your birth chart and Akashic Records to help you understand your soul more deeply. Your patterns, your purpose and your path.\n\nIf you\u2019re here, you\u2019re probably ready to understand yourself on a level that changes everything. Abundance, clarity, the right relationships, a real sense of direction. It\u2019s all in there.",
-  ctaText: "Explore Readings",
+  ctaText: "Explore readings",
+  howItWorksLinkText: "How it works",
 };
 
 export interface FooterContent {
@@ -34,11 +36,10 @@ export interface FooterContent {
 export const FOOTER_DEFAULTS: FooterContent = {
   brandName: "Josephine",
   logoUrl: "/images/logo-main-240.webp",
-  copyrightText: "Josephine. All rights reserved.",
+  copyrightText: "Josephine.",
 };
 
 export interface ContactFormContent {
-  sectionTag: string;
   heading: string;
   description: string;
   submitText: string;
@@ -48,11 +49,10 @@ export interface ContactFormContent {
 }
 
 export const CONTACT_DEFAULTS: ContactFormContent = {
-  sectionTag: "\u2726 Get in Touch",
   heading: "i\u2019d love to hear from you",
   description:
     "If you have a question before you book, or you\u2019d simply like to say hello, please don\u2019t hesitate to reach out. I read every message personally.",
-  submitText: "Send Message",
+  submitText: "Send message",
   successHeading: "message sent",
   successBody: "Thank you for reaching out. I\u2019ll get back to you as soon as I can.",
   sendAnotherButtonText: "Send another message",
@@ -64,13 +64,11 @@ export interface HowItWorksStep {
 }
 
 export interface HowItWorksContent {
-  sectionTag: string;
   heading: string;
   steps: HowItWorksStep[];
 }
 
 export const HOW_IT_WORKS_DEFAULTS: HowItWorksContent = {
-  sectionTag: "\u2726 Process",
   heading: "how it works",
   steps: [
     {
@@ -92,7 +90,6 @@ export const HOW_IT_WORKS_DEFAULTS: HowItWorksContent = {
 };
 
 export interface MappedAbout {
-  sectionTag: string;
   heading: string;
   imageUrl: string;
   paragraphs: string[];
@@ -155,8 +152,8 @@ export const READING_PAGE_DEFAULTS: ReadingPageContent = {
   testimonialLabel: "From a client",
   minutesTemplate: "about {minutes} minutes",
   backLabel: "Back",
-  backToReadingsLabel: "← Back to all readings",
-  previousPageLabel: "← Previous page",
+  backToReadingsLabel: "All readings",
+  previousPageLabel: "Previous page",
   pageCounterTemplate: "Page {page} of {total}",
   onePageLabel: "One short page",
 };
@@ -364,7 +361,7 @@ export const GIFT_DEFAULTS: GiftContent = {
   giftFootNoBuyer: "Nothing to pay. This reading is a gift.",
   openedNoticeTemplate:
     "When you send your details, {buyerName} gets a short email saying you opened the gift. It says nothing about your answers.",
-  sendDetailsLabel: "Send my details →",
+  sendDetailsLabel: "Send my details",
   sendingDetailsOverlay: "One moment, sending your details.",
   openedRaceError:
     "This gift was opened a moment ago, maybe on another device. Your answers are saved. Write to hello@withjosephine.com, or book it yourself.",
@@ -431,7 +428,7 @@ export const NOTES_INDEX_ILLUSTRATION_URL = "/images/notes-illustration.svg";
 
 export const INTAKE_TITLE_FALLBACK = "A few things, before we begin.";
 
-export const PAYMENT_BUTTON_TEXT_FALLBACK = "Continue to payment →";
+export const PAYMENT_BUTTON_TEXT_FALLBACK = "Continue to payment";
 
 export const DATE_PLACEHOLDER_FALLBACK = "DD/MM/YYYY";
 
@@ -465,19 +462,29 @@ export interface ReadingCardLabels {
 
 export const READING_CARD_LABEL_KEYS = ["learnMoreLabel", "showLessLabel", "bookButtonText"] as const;
 
+export interface TestimonialsSectionContent {
+  heading: string;
+  moreLabel: string;
+  lessLabel: string;
+}
+
+export const TESTIMONIALS_SECTION_DEFAULTS: TestimonialsSectionContent = {
+  heading: "what others have said",
+  moreLabel: "Read {count} more from clients",
+  lessLabel: "Show fewer",
+};
+
 export interface ReadingsSectionContent extends ReadingCardLabels {
-  sectionTag: string;
   heading: string;
   subheading: string;
 }
 
 export const READINGS_SECTION_DEFAULTS: ReadingsSectionContent = {
-  sectionTag: "\u2726 Offerings",
   heading: "readings",
   subheading: "Each reading is created with care, entirely for you. Nothing is templated or generic.",
-  learnMoreLabel: "Learn More \u2193",
-  showLessLabel: "Show Less \u2191",
-  bookButtonText: "Book This Reading",
+  learnMoreLabel: "Read more",
+  showLessLabel: "Show less",
+  bookButtonText: "Book this reading",
 };
 
 export interface MagicLinkVerifyPageContent {
@@ -504,14 +511,12 @@ export const MAGIC_LINK_VERIFY_PAGE_DEFAULTS: MagicLinkVerifyPageContent = {
 };
 
 export const NOT_FOUND_PAGE_DEFAULTS: SanityNotFoundPage = {
-  tag: "✦ Lost in the Stars",
   heading: "This page doesn’t exist",
   description: "The path you followed leads nowhere, but the way home is always clear.",
-  buttonText: "Return Home",
+  buttonText: "Return home",
 };
 
 export const UNDER_CONSTRUCTION_PAGE_DEFAULTS: SanityUnderConstructionPage = {
-  tag: "✦ Something Beautiful is Coming",
   heading: "Josephine",
   description: "Coming soon: a space for soul readings, birth charts, and Akashic records.",
   imageAlt: "Mystical gathering around a pyramid of light",
@@ -874,7 +879,6 @@ export const LISTEN_PAGE_DEFAULTS: ListenPageContent = {
 };
 
 export const ABOUT_DEFAULTS: MappedAbout = {
-  sectionTag: "\u2726 About",
   heading: "who i am + what this is",
   imageUrl: "/images/josephine-portrait.webp",
   paragraphs: [
@@ -1022,7 +1026,7 @@ export const LINKS_PAGE_EMAIL_FORM_DEFAULTS: LinksPageEmailFormWords = {
   failed: "That did not work. Please try again.",
 };
 
-export type NewsletterConsentWords = { consentText: string; privacyLinkText: string };
+export type NewsletterConsentWords = { consentText: string; privacyLinkText: string; tickNeeded: string };
 
 export type NewsletterContent = SignupFormWords &
   NewsletterConsentWords & {
@@ -1051,6 +1055,7 @@ export const NEWSLETTER_DEFAULTS: NewsletterContent = {
   failed: "That did not work. Please try again.",
   consentText: "Yes, send me Josephine's newsletter by email. I can unsubscribe at any time.",
   privacyLinkText: "How my email is used",
+  tickNeeded: "Please tick the box to get the newsletter.",
   confirmPromptTitle: "One more tap to join my newsletter",
   confirmButton: "Yes, sign me up",
   confirmedTitle: "You're signed up",

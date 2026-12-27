@@ -9,7 +9,7 @@ import { IncludedList } from "@/components/IncludedList";
 import { ReadingIcon } from "@/components/ReadingIcon";
 import type { ReadingCardLabels } from "@/data/defaults";
 import { markEntryClickOnPlainLeftClick } from "@/lib/intake/entryMarker";
-import { eyebrowClasses } from "@/lib/textStyles";
+import { goldLabelClasses } from "@/lib/textStyles";
 import { mergeClasses } from "@/lib/utils";
 
 export interface ReadingCardProps {
@@ -50,7 +50,7 @@ export function ReadingCard({
 
       <ReadingIcon slug={slug} className="absolute top-6 right-6 w-20 h-20 md:w-24 md:h-24" />
 
-      <span className={eyebrowClasses}>{tag}</span>
+      <span className={goldLabelClasses}>{tag}</span>
 
       <h3 className="font-display text-[clamp(1.8rem,4vw,2.4rem)] font-light italic text-j-text-heading leading-tight mt-2">
         {name}
@@ -78,7 +78,7 @@ export function ReadingCard({
             type="button"
             onClick={() => setIsExpanded((prev) => !prev)}
             aria-expanded={isExpanded}
-            className="mt-4 font-body text-sm text-j-text-muted hover:text-j-text-gold tracking-wide transition-colors"
+            className="mt-4 font-body text-sm text-j-text-muted hover:text-j-text-gold transition-colors"
           >
             {isExpanded ? labels.showLessLabel : labels.learnMoreLabel}
           </button>

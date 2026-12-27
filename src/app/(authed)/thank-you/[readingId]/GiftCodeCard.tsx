@@ -6,6 +6,7 @@ import { Button } from "@/components/Button";
 import { CLARITY_MASK_PROPS } from "@/lib/clarity";
 import { copyText } from "@/lib/clipboard";
 import { useFirstClientRead } from "@/lib/hooks/useFirstClientRead";
+import { focusRingClasses } from "@/lib/textStyles";
 
 import { GiftCardSurface } from "./CardSurface";
 
@@ -67,7 +68,7 @@ export function GiftCodeCard({ copy, displayCode, giftUrl, shareText }: GiftCode
           value={giftUrl}
           aria-label={copy.copyLinkLabel}
           onFocus={(event) => event.currentTarget.select()}
-          className="w-full min-h-11 rounded-lg border border-j-border-subtle bg-white/50 px-3 font-body text-sm text-j-text focus:outline-none focus:border-j-text-gold"
+          className={`w-full min-h-11 rounded-lg border border-j-border-subtle bg-white/50 px-3 font-body text-sm text-j-text focus:border-j-text-gold ${focusRingClasses}`}
         />
       ) : null}
       <p className="font-body text-xs text-j-text-muted">{copy.codeHelp}</p>

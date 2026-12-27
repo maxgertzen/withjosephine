@@ -10,7 +10,6 @@ import { buildPageMetadata } from "@/lib/seoMetadata";
 type LegalFetcher = (slug: string) => Promise<SanityLegalPage | null>;
 
 export type LegalPageFallback = {
-  tag: string;
   title: string;
   lastUpdated: string;
   metaTitle: string;
@@ -19,7 +18,6 @@ export type LegalPageFallback = {
 
 export type ResolvedLegalPage = {
   doc: SanityLegalPage | null;
-  tag: string;
   title: string;
   lastUpdated: string;
 };
@@ -32,7 +30,6 @@ export async function resolveLegalPage(
   const doc = await fetcher(slug);
   return {
     doc,
-    tag: doc?.tag ?? fallback.tag,
     title: doc?.title ?? fallback.title,
     lastUpdated: formatLongDate(doc?.lastUpdated ?? fallback.lastUpdated),
   };

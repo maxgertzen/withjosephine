@@ -10,7 +10,7 @@ import { NEWSLETTER_SECTION_ORB } from "@/lib/celestialPresets";
 
 const EmailSignupForm = dynamic(() => import("@/components/EmailSignupForm").then((module) => module.EmailSignupForm));
 
-export function NewsletterSection({ fallback }: { fallback: ReactNode }) {
+export function NewsletterSection({ fallback = null }: { fallback?: ReactNode }) {
   const newsletter = useNewsletterWords();
   if (!newsletter) return fallback;
   const { title, line, words, consent } = newsletter;

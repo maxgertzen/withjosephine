@@ -65,7 +65,7 @@ describe("ContactForm", () => {
     await user.type(screen.getByLabelText("Your email"), "jane@example.com");
     await user.type(screen.getByLabelText("Your message"), "Hello there");
 
-    expect(screen.getByRole("button", { name: "Send Message" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Send message" })).toBeDisabled();
   });
 
   it("shows loading state during submission", async () => {
@@ -78,7 +78,7 @@ describe("ContactForm", () => {
     await user.type(screen.getByLabelText("Your email"), "jane@example.com");
     await user.type(screen.getByLabelText("Your message"), "Hello there");
     solveCaptcha();
-    await user.click(screen.getByRole("button", { name: "Send Message" }));
+    await user.click(screen.getByRole("button", { name: "Send message" }));
 
     expect(screen.getByRole("button", { name: /Sending/ })).toBeInTheDocument();
   });
@@ -95,7 +95,7 @@ describe("ContactForm", () => {
     await user.type(screen.getByLabelText("Your email"), "jane@example.com");
     await user.type(screen.getByLabelText("Your message"), "Hello there");
     solveCaptcha();
-    await user.click(screen.getByRole("button", { name: "Send Message" }));
+    await user.click(screen.getByRole("button", { name: "Send message" }));
 
     await waitFor(() => {
       expect(screen.getByText("message sent")).toBeInTheDocument();
@@ -115,7 +115,7 @@ describe("ContactForm", () => {
     await user.type(screen.getByLabelText("Your email"), "jane@example.com");
     await user.type(screen.getByLabelText("Your message"), "Hello there");
     solveCaptcha();
-    await user.click(screen.getByRole("button", { name: "Send Message" }));
+    await user.click(screen.getByRole("button", { name: "Send message" }));
 
     await waitFor(() => {
       expect(screen.getByRole("alert")).toHaveTextContent("Something went wrong.");
@@ -132,7 +132,7 @@ describe("ContactForm", () => {
     await user.type(screen.getByLabelText("Your email"), "jane@example.com");
     await user.type(screen.getByLabelText("Your message"), "Hello there");
     solveCaptcha();
-    await user.click(screen.getByRole("button", { name: "Send Message" }));
+    await user.click(screen.getByRole("button", { name: "Send message" }));
 
     await waitFor(() => {
       expect(screen.getByRole("alert")).toHaveTextContent("Could not send your message.");
@@ -151,7 +151,7 @@ describe("ContactForm", () => {
     await user.type(screen.getByLabelText("Your email"), "jane@example.com");
     await user.type(screen.getByLabelText("Your message"), "Hello there");
     solveCaptcha();
-    await user.click(screen.getByRole("button", { name: "Send Message" }));
+    await user.click(screen.getByRole("button", { name: "Send message" }));
 
     await waitFor(() => {
       expect(fetchSpy).toHaveBeenCalledWith(

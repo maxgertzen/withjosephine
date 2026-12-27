@@ -10,7 +10,7 @@ type SubmitOverlayProps = {
   text?: string;
 };
 
-const DEFAULT_COPY = "One moment — taking you to checkout.";
+const DEFAULT_COPY = "One moment, taking you to checkout.";
 
 export function SubmitOverlay({ text }: SubmitOverlayProps) {
   const messageRef = useRef<HTMLDivElement | null>(null);

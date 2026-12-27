@@ -21,6 +21,7 @@ const NEWSLETTER_TITLES: Record<Exclude<keyof NewsletterContent, "show">, string
   line: "Short line under the title",
   consentText: "Words next to the tick box",
   privacyLinkText: "Link to the privacy page, after those words",
+  tickNeeded: "Words when the box is not ticked",
   emailLabel: "Words inside the email box",
   submit: "Button words",
   sending: "Button words while it sends",

@@ -21,7 +21,6 @@ export const LEGAL_PAGES: Record<
 > = {
   privacy: {
     fallback: {
-      tag: "✦ Privacy",
       title: "Privacy Policy",
       lastUpdated: "2026-11-02",
       metaTitle: pageTitle("Privacy Policy"),
@@ -32,7 +31,6 @@ export const LEGAL_PAGES: Record<
   },
   terms: {
     fallback: {
-      tag: "✦ Terms",
       title: "Terms of Service",
       lastUpdated: "2026-10-04",
       metaTitle: pageTitle("Terms of Service"),
@@ -43,7 +41,6 @@ export const LEGAL_PAGES: Record<
   },
   "refund-policy": {
     fallback: {
-      tag: "✦ Refunds",
       title: "Refund Policy",
       lastUpdated: "2026-10-04",
       metaTitle: pageTitle("Refund Policy"),

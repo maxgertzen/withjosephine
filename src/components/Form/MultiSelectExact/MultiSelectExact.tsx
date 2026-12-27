@@ -162,7 +162,7 @@ export function MultiSelectExact({
             {grouped.map((group) => (
               <div key={group.name || UNCATEGORIZED}>
                 {group.name ? (
-                  <div className="flex items-baseline justify-between font-body text-xs font-semibold tracking-widest uppercase text-j-text-heading border-b border-j-border-subtle pb-2 mb-3">
+                  <div className="flex items-baseline justify-between font-body text-xs font-semibold text-j-text-heading border-b border-j-border-subtle pb-2 mb-3">
                     <span>{group.name}</span>
                     <span className="font-normal text-j-text-muted tracking-wider">
                       {group.options.length}

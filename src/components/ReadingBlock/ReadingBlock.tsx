@@ -5,7 +5,7 @@ import { IncludedList } from "@/components/IncludedList";
 import { PortraitAvatar } from "@/components/PortraitAvatar";
 import type { ReadingFact, ReadingFactsLayout } from "@/data/defaults";
 import type { MappedFaqItem } from "@/lib/sanity/mappers";
-import { eyebrowClasses, smallCapsClasses } from "@/lib/textStyles";
+import { goldLabelClasses, smallLabelClasses } from "@/lib/textStyles";
 
 import { FactsRow } from "./FactsRow";
 import { OtherReadingLink } from "./OtherReadingLink";
@@ -43,7 +43,7 @@ const ANSWER_CLASS = "font-body text-base leading-[1.7] text-j-text-muted mb-3";
 function Summary({ eyebrow, lead, description, editTargets }: ReadingBlockProps) {
   return (
     <div>
-      <p className={`${eyebrowClasses} mb-3`} data-sanity={editTargets?.eyebrow}>
+      <p className={`${goldLabelClasses} mb-3`} data-sanity={editTargets?.eyebrow}>
         {eyebrow}
       </p>
       {lead ? (
@@ -110,7 +110,7 @@ function Notes({
 }) {
   return (
     <nav aria-label={notes.title} className="flex flex-col">
-      <p className={`${eyebrowClasses} m-0 mb-1`} data-sanity={titleEditTarget}>
+      <p className={`${goldLabelClasses} m-0 mb-1`} data-sanity={titleEditTarget}>
         {notes.title}
       </p>
       {notes.items.map((note) => (
@@ -136,7 +136,7 @@ function OtherReadings({ otherReadings, editTargets }: ReadingBlockProps) {
       aria-label={otherReadings.title}
       className="rounded-[16px] border border-j-border-subtle bg-j-warm p-5"
     >
-      <p className={`${smallCapsClasses} text-j-text-muted-warm m-0 mb-1`} data-sanity={editTargets?.otherReadingsTitle}>
+      <p className={`${smallLabelClasses} text-j-text-muted-warm m-0 mb-1`} data-sanity={editTargets?.otherReadingsTitle}>
         {otherReadings.title}
       </p>
       {otherReadings.readings.map((reading) => (

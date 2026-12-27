@@ -15,9 +15,9 @@ describe("Navigation", () => {
     expect(screen.getAllByAltText("Josephine Soul Readings")).toHaveLength(1);
     expect(screen.getAllByText("Readings")).toHaveLength(2); // desktop + mobile
     expect(screen.getAllByText("About")).toHaveLength(2);
-    expect(screen.getAllByText("How It Works")).toHaveLength(2);
+    expect(screen.getAllByText("How it works")).toHaveLength(2);
     expect(screen.getAllByText("Contact")).toHaveLength(2);
-    expect(screen.getAllByText("Book a Reading")).toHaveLength(2);
+    expect(screen.getAllByText("Book a reading")).toHaveLength(2);
   });
 
   it("renders Sanity content when provided", () => {
@@ -75,7 +75,7 @@ describe("Navigation Notes item and off-homepage links", () => {
       "href",
       "/#contact",
     );
-    expect(within(desktop).getByRole("link", { name: "Book a Reading" })).toHaveAttribute(
+    expect(within(desktop).getByRole("link", { name: "Book a reading" })).toHaveAttribute(
       "href",
       "/#readings",
     );

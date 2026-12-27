@@ -6,8 +6,10 @@ import { NewsletterConfirmView } from "@/app/newsletter/confirm/NewsletterConfir
 import { EmailFirstButton } from "@/app/tt/EmailFirstButton";
 import { footerNewsletterSlot } from "@/components/Footer/footerNewsletterSlot";
 import { NewsletterSlotProvider } from "@/components/Footer/NewsletterContext";
+import { Hero } from "@/components/Hero";
 import { NewsletterSection } from "@/components/NewsletterSection";
 import { ReadingCard } from "@/components/ReadingCard";
+import { TestimonialsSection } from "@/components/TestimonialsSection";
 import type { EmailOneButtonContent } from "@/data/defaults";
 import { OneButtonEmail } from "@/lib/emails/OneButtonEmail";
 import {
@@ -20,7 +22,13 @@ import {
 } from "@/lib/signup/signupFieldMapFixture";
 
 import { ReadingBlockPreview } from "./ReadingBlockPreview";
-import { fieldMapBlockProps, fieldMapCardProps } from "./sanityFieldMapFixture";
+import {
+  FIELD_MAP_HERO,
+  FIELD_MAP_TESTIMONIALS,
+  FIELD_MAP_TESTIMONIALS_SECTION,
+  fieldMapBlockProps,
+  fieldMapCardProps,
+} from "./sanityFieldMapFixture";
 
 const meta: Meta = {
   title: "Sanity field map",
@@ -69,14 +77,32 @@ export const BookingPageReadingBlock: Story = {
 const NEWSLETTER = fieldMapNewsletterContent();
 const LINKS_EMAIL_FORM = fieldMapLinksPageEmailForm();
 
+export const HomepageHero: Story = {
+  parameters: { layout: "fullscreen" },
+  render: () => <Hero content={FIELD_MAP_HERO} />,
+};
+
+export const HomepageTestimonials: Story = {
+  render: () => <TestimonialsSection testimonials={FIELD_MAP_TESTIMONIALS} content={FIELD_MAP_TESTIMONIALS_SECTION} className="bg-j-warm" />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByText(/testimonialsSection\.moreLabel/));
+  },
+};
+
 export const FooterNewsletterBox: Story = {
   render: () => <div className="max-w-xl bg-j-cream p-6">{footerNewsletterSlot(FIELD_MAP_STORED_NEWSLETTER)?.footerBox}</div>,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.type(await canvas.findByRole("textbox"), "reader@example.com");
+    await userEvent.click(canvas.getByRole("button", { name: NEWSLETTER.submit }));
+  },
 };
 
 export const HomePageNewsletterSection: Story = {
   render: () => (
     <NewsletterSlotProvider slot={footerNewsletterSlot(FIELD_MAP_STORED_NEWSLETTER)}>
-      <NewsletterSection fallback={null} />
+      <NewsletterSection />
     </NewsletterSlotProvider>
   ),
 };

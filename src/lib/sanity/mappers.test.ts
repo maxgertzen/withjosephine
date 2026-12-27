@@ -57,28 +57,23 @@ const SANITY_LANDING_PAGE: SanityLandingPage = {
     ctaText: "Explore",
   },
   about: {
-    sectionTag: "✦ My Story",
     heading: "about josephine",
     imageUrl: "https://cdn.sanity.io/images/test/about.png",
     paragraphs: ["Paragraph from Sanity.", "Second paragraph from Sanity."],
     signoff: "Jo",
   },
   howItWorks: {
-    sectionTag: "✦ Process",
     heading: "how it works",
     steps: [{ title: "Step 1", description: "Do this" }],
   },
   readingsSection: {
-    sectionTag: "✦ Services",
     heading: "our readings",
     subheading: "Custom subheading",
   },
   testimonialsSection: {
-    sectionTag: "✦ Reviews",
     heading: "client feedback",
   },
   contactSection: {
-    sectionTag: "✦ Contact",
     heading: "get in touch",
     description: "We'd love to hear from you.",
     submitText: "Send",
@@ -180,7 +175,6 @@ describe("mapAbout", () => {
   it("maps Sanity about section data", () => {
     const result = mapAbout(SANITY_LANDING_PAGE);
 
-    expect(result.sectionTag).toBe("\u2726 My Story");
     expect(result.heading).toBe("about josephine");
     expect(result.imageUrl).toBe("https://cdn.sanity.io/images/test/about.png");
     expect(result.paragraphs).toEqual(["Paragraph from Sanity.", "Second paragraph from Sanity."]);

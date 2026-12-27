@@ -16,7 +16,6 @@ export const Default: Story = {};
 export const WithCustomContent: Story = {
   args: {
     content: {
-      sectionTag: "✦ Reach Out",
       heading: "let's connect",
       description: "Have a question? I'm here to help.",
       submitText: "Send",

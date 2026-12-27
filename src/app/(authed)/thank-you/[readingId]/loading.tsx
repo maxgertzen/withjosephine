@@ -21,7 +21,7 @@ export default function ThankYouLoading() {
       >
         <IconDisc icon={Mail} />
         <p className="font-display italic text-[clamp(1.5rem,3.5vw,2rem)] font-medium text-j-text-heading leading-tight">
-          One moment — pulling your confirmation together.
+          One moment, pulling your confirmation together.
         </p>
         <p className="font-display italic text-base text-j-text-muted mt-4">
           ✦

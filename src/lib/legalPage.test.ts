@@ -5,7 +5,6 @@ vi.mock("@/lib/sanity/fetch", () => ({ fetchLegalPage: vi.fn() }));
 import { buildLegalMetadata, type LegalPageFallback } from "@/lib/legalPage";
 
 const fallback: LegalPageFallback = {
-  tag: "Legal",
   title: "Privacy Policy",
   lastUpdated: "2026-05-09",
   metaTitle: "Privacy Policy | Josephine Soul Readings",

@@ -26,7 +26,7 @@ export const DAY_PICKER_BASE_CLASSES = {
   month_grid: "w-full border-collapse",
   weekdays: "flex",
   weekday:
-    "flex-1 font-body text-[0.7rem] tracking-wider uppercase text-j-text-muted py-2 text-center",
+    "flex-1 font-body text-[0.8125rem] text-j-text-muted py-2 text-center",
   week: "flex w-full",
   day: "flex-1 text-center p-0",
   day_button:

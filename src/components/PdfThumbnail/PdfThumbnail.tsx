@@ -73,7 +73,7 @@ export function PdfThumbnail({
           "md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100",
         )}
       >
-        <span className="inline-flex items-center gap-2 font-body text-[0.72rem] font-medium uppercase tracking-[0.16em] text-j-text-on-dark drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]">
+        <span className="inline-flex items-center gap-2 font-body text-[0.8125rem] font-medium text-j-text-on-dark drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]">
           <svg
             aria-hidden
             viewBox="0 0 16 16"

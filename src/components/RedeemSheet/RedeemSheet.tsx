@@ -7,7 +7,7 @@ import { GiftCodeField, useGiftCodeField } from "@/components/GiftCodeField";
 import { Sheet, sheetSubmitClasses, sheetTitleClasses } from "@/components/Sheet";
 import { applyTokens } from "@/lib/emails/applyTokens";
 import type { GiftCodeCheckOutcome } from "@/lib/gift/useGiftCodeCheck";
-import { eyebrowClasses, quietButtonClasses } from "@/lib/textStyles";
+import { goldLabelClasses, quietButtonClasses } from "@/lib/textStyles";
 
 import type { RedeemSheetContent } from "./redeemSheetCopy";
 
@@ -44,7 +44,7 @@ export function RedeemSheet({ open, onClose, readingSlug, content, endpoint }: R
 
   return (
     <Sheet open={open} onClose={onClose} labelledBy={TITLE_ID}>
-      <p className={`${eyebrowClasses} m-0`}>{content.sheetEyebrow}</p>
+      <p className={`${goldLabelClasses} m-0`}>{content.sheetEyebrow}</p>
       <h2 id={TITLE_ID} className={sheetTitleClasses}>
         {content.redeemHeading}
       </h2>

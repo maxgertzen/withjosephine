@@ -10,6 +10,7 @@ import type { ListenPageContent } from "@/data/defaults";
 import { PAGE_ORBS } from "@/lib/celestialPresets";
 import { CONTACT_EMAIL } from "@/lib/constants";
 import { AUTH_MAGIC_LINK_ROUTE } from "@/lib/http/routes";
+import { mutedLabelClasses } from "@/lib/textStyles";
 
 function brandMailtoHref(subject: string, submissionId: string): string {
   const encodedSubject = encodeURIComponent(subject);
@@ -95,7 +96,7 @@ function DeliveredSurface({
       ) : null}
       {state.showWelcomeRibbon ? (
         <p
-          className="welcome-ribbon font-body text-xs tracking-[0.18em] uppercase text-j-text-muted text-center mb-6"
+          className={`welcome-ribbon ${mutedLabelClasses} text-center mb-6`}
           aria-live="polite"
           data-testid="listen-welcome-ribbon"
         >
@@ -116,7 +117,7 @@ function DeliveredSurface({
 
       {state.voiceNoteAudioPath ? (
         <section className="mt-10">
-          <h2 className="font-body text-xs tracking-[0.18em] uppercase text-j-text-muted mb-3">
+          <h2 className={`${mutedLabelClasses} mb-3`}>
             {copy.voiceNoteLabel}
           </h2>
           <audio controls preload="none" className="w-full" src={state.voiceNoteAudioPath}>

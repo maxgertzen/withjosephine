@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("next/image", () => ({
@@ -23,6 +23,7 @@ describe("Hero", () => {
       introGreeting: "Hello there.",
       introBody: "First paragraph.\n\nSecond paragraph.",
       ctaText: "Get Started",
+      howItWorksLinkText: "See the steps",
     };
 
     render(<Hero content={content} />);
@@ -30,6 +31,13 @@ describe("Hero", () => {
     expect(screen.getByText("Custom Tagline")).toBeInTheDocument();
     expect(screen.getByText("Hello there.")).toBeInTheDocument();
     expect(screen.getByText("Get Started")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "See the steps" })).toHaveAttribute("href", "#how-it-works");
+  });
+
+  it("shows the greeting as the page heading", () => {
+    render(<Hero />);
+
+    expect(screen.getByRole("heading", { level: 1, name: HERO_DEFAULTS.introGreeting })).toBeVisible();
   });
 
   it("renders the intro exactly as typed, keeping every line break and blank line", () => {
@@ -40,60 +48,10 @@ describe("Hero", () => {
     expect(screen.getByText((_, element) => element?.textContent === introBody)).toBeInTheDocument();
   });
 
-  it("scrolls to readings section on CTA click", () => {
-    const mockScrollIntoView = vi.fn();
-    const mockElement = { scrollIntoView: mockScrollIntoView };
-    vi.spyOn(document, "getElementById").mockReturnValue(mockElement as unknown as HTMLElement);
-
+  it("links the main button to the readings and the small link to How it works", () => {
     render(<Hero />);
 
-    screen.getByRole("button", { name: "Explore Readings" }).click();
-
-    expect(document.getElementById).toHaveBeenCalledWith("readings");
-    expect(mockScrollIntoView).toHaveBeenCalledWith({ behavior: "smooth" });
-  });
-
-  describe("scroll-down indicator a11y", () => {
-    function setupScrollMock() {
-      const mockScrollIntoView = vi.fn();
-      vi.spyOn(document, "getElementById").mockReturnValue(
-        { scrollIntoView: mockScrollIntoView } as unknown as HTMLElement,
-      );
-      return mockScrollIntoView;
-    }
-
-    it("exposes the scroll-down indicator as a keyboard-accessible button", () => {
-      render(<Hero />);
-
-      const indicator = screen.getByRole("button", { name: "Scroll to readings" });
-      expect(indicator).toHaveAttribute("tabIndex", "0");
-    });
-
-    it("activates on Enter key", () => {
-      const mockScrollIntoView = setupScrollMock();
-      render(<Hero />);
-
-      fireEvent.keyDown(screen.getByRole("button", { name: "Scroll to readings" }), { key: "Enter" });
-
-      expect(mockScrollIntoView).toHaveBeenCalledWith({ behavior: "smooth" });
-    });
-
-    it("activates on Space key", () => {
-      const mockScrollIntoView = setupScrollMock();
-      render(<Hero />);
-
-      fireEvent.keyDown(screen.getByRole("button", { name: "Scroll to readings" }), { key: " " });
-
-      expect(mockScrollIntoView).toHaveBeenCalledWith({ behavior: "smooth" });
-    });
-
-    it("ignores other keys", () => {
-      const mockScrollIntoView = setupScrollMock();
-      render(<Hero />);
-
-      fireEvent.keyDown(screen.getByRole("button", { name: "Scroll to readings" }), { key: "ArrowDown" });
-
-      expect(mockScrollIntoView).not.toHaveBeenCalled();
-    });
+    expect(screen.getByRole("link", { name: HERO_DEFAULTS.ctaText })).toHaveAttribute("href", "#readings");
+    expect(screen.getByRole("link", { name: HERO_DEFAULTS.howItWorksLinkText })).toHaveAttribute("href", "#how-it-works");
   });
 });

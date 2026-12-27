@@ -58,9 +58,7 @@ export default function GlobalError({
                 padding: 0.75rem 1.5rem;
                 border-radius: 50px;
                 font-family: 'Inter', sans-serif;
-                font-size: 0.82rem;
-                text-transform: uppercase;
-                letter-spacing: 0.12em;
+                font-size: 0.875rem;
                 font-weight: 500;
                 cursor: pointer;
                 text-decoration: none;
@@ -76,20 +74,12 @@ export default function GlobalError({
                 color: #7A6F6A;
               }
               button:hover, a:hover { opacity: 0.8; }
-              .tag {
-                font-size: 0.68rem;
-                letter-spacing: 0.22em;
-                text-transform: uppercase;
-                color: #916B2A;
-                margin-bottom: 1rem;
-              }
             `,
           }}
         />
       </head>
       <body>
         <div>
-          <div className="tag">✦ Something Went Wrong</div>
           <h1>an unexpected error occurred</h1>
           <p>
             We&apos;re sorry for the inconvenience. Please try again or return to the homepage.
@@ -98,7 +88,7 @@ export default function GlobalError({
             <button onClick={reset} type="button">
               Try Again
             </button>
-            <a href="/">Return Home</a>
+            <a href="/">Return home</a>
           </div>
         </div>
       </body>

@@ -10,7 +10,7 @@ export const bookingPage = defineType({
       title: "Payment Button Text",
       type: "string",
       description: "Submit-button label on the final page of the intake form.",
-      initialValue: "Continue to payment →",
+      initialValue: "Continue to payment",
     }),
     defineField({
       name: "seo",

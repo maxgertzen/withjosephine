@@ -32,6 +32,11 @@ const NEWSLETTER_WORD_FIELDS: NewsletterWordField[] = [
     maxLength: NEWSLETTER_CONSENT_TEXT_MAX_LENGTH,
   },
   { name: "privacyLinkText", title: "Link to the privacy page, after those words" },
+  {
+    name: "tickNeeded",
+    title: "Words when the box is not ticked",
+    description: "Shown if someone presses the button without ticking the box. The button never looks switched off.",
+  },
   ...(Object.keys(SIGNUP_FORM_WORD_TITLES) as (keyof SignupFormWords)[]).map((name) => ({
     name,
     title: SIGNUP_FORM_WORD_TITLES[name],
@@ -123,7 +128,7 @@ export const siteSettings = defineType({
       name: "copyrightText",
       title: "Copyright Text",
       type: "string",
-      initialValue: "Josephine. All rights reserved.",
+      initialValue: "Josephine.",
     }),
     defineField({
       name: "contactEmail",

@@ -14,7 +14,7 @@ const props = deriveNoteViewProps({
 describe("NoteView", () => {
   it("renders the top of the note: back link, title, subtitle and author", () => {
     render(<NoteView {...props} />);
-    expect(screen.getByRole("link", { name: /‹\s+Notes/ })).toHaveAttribute("href", "/notes");
+    expect(within(screen.getByRole("article")).getByRole("link", { name: "Notes" })).toHaveAttribute("href", "/notes");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(PILLAR_ARTICLE.title);
     expect(screen.getByText(PILLAR_ARTICLE.subtitle)).toBeInTheDocument();
     expect(screen.getByText("Written by Josephine")).toBeInTheDocument();

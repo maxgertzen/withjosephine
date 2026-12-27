@@ -14,6 +14,7 @@ export const STUDIO_SRC_ALIASES = [
   { find: /^@\/lib\/copy\/templateSlots$/, replacement: `${SRC}/lib/copy/templateSlots.tsx` },
   { find: /^@\/lib\/utils$/, replacement: `${SRC}/lib/utils.ts` },
   { find: /^@\/lib\/formStyles$/, replacement: `${SRC}/lib/formStyles.ts` },
+  { find: /^@\/lib\/textStyles$/, replacement: `${SRC}/lib/textStyles.ts` },
   { find: /^@\/lib\/clarity$/, replacement: `${SRC}/lib/clarity.ts` },
   { find: /^@\/lib\/http\//, replacement: `${SRC}/lib/http/` },
   { find: /^@\/lib\/hooks\//, replacement: `${SRC}/lib/hooks/` },

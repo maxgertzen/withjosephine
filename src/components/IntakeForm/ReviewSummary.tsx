@@ -11,6 +11,7 @@ import type { IntakePage } from "@/lib/booking/derivePages";
 import { TIME_UNKNOWN_SENTINEL } from "@/lib/booking/submissionSchema";
 import { R2_PUBLIC_ORIGIN } from "@/lib/r2/publicOrigin";
 import type { SanityFormField } from "@/lib/sanity/types";
+import { smallLabelClasses } from "@/lib/textStyles";
 
 import type { FieldValues } from "./types";
 
@@ -194,7 +195,7 @@ export function ReviewSummary({
           <dl className="grid grid-cols-1 md:grid-cols-[160px_1fr] gap-x-5 gap-y-3">
             {card.fields.map((field) => (
               <div key={field._id} className="contents">
-                <dt className="font-body text-xs uppercase tracking-wide text-j-text-muted-warm">
+                <dt className={`${smallLabelClasses} text-j-text-muted-warm`}>
                   {field.label}
                 </dt>
                 <dd className="font-body text-sm text-j-text break-words">

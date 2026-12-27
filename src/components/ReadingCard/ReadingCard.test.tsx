@@ -53,7 +53,7 @@ describe("ReadingCard", () => {
     const user = userEvent.setup();
     render(<ReadingCard {...defaultProps} />);
 
-    await user.click(screen.getByText("Learn More ↓"));
+    await user.click(screen.getByText("Read more"));
 
     expect(screen.getByText("Full birth chart analysis").closest("[inert]")).toBeNull();
     expect(screen.getByText("Akashic Record insights")).toBeInTheDocument();
@@ -64,17 +64,17 @@ describe("ReadingCard", () => {
     const user = userEvent.setup();
     render(<ReadingCard {...defaultProps} />);
 
-    const toggleButton = screen.getByText("Learn More ↓");
+    const toggleButton = screen.getByText("Read more");
     expect(toggleButton).toHaveAttribute("aria-expanded", "false");
 
     await user.click(toggleButton);
-    expect(screen.getByText("Show Less ↑")).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByText("Show less")).toHaveAttribute("aria-expanded", "true");
   });
 
   it("renders booking link with correct href", () => {
     render(<ReadingCard {...defaultProps} />);
 
-    const bookingLink = screen.getByRole("link", { name: "Book This Reading" });
+    const bookingLink = screen.getByRole("link", { name: "Book this reading" });
     expect(bookingLink).toHaveAttribute("href", "/book/soul-blueprint");
   });
 
@@ -82,7 +82,7 @@ describe("ReadingCard", () => {
     const user = userEvent.setup();
     render(<ReadingCard {...defaultProps} />);
 
-    await user.click(screen.getByRole("link", { name: "Book This Reading" }));
+    await user.click(screen.getByRole("link", { name: "Book this reading" }));
 
     expect(pendingEntryClick("soul-blueprint")).toBe("homepage_card");
   });
@@ -92,7 +92,7 @@ describe("ReadingCard", () => {
     render(<ReadingCard {...defaultProps} />);
 
     await user.keyboard("{Meta>}");
-    await user.click(screen.getByRole("link", { name: "Book This Reading" }));
+    await user.click(screen.getByRole("link", { name: "Book this reading" }));
 
     expect(pendingEntryClick("soul-blueprint")).toBeNull();
   });
@@ -100,7 +100,7 @@ describe("ReadingCard", () => {
   it("leaves out Learn More when the reading has no checklist", () => {
     render(<ReadingCard {...defaultProps} includes={[]} />);
 
-    expect(screen.queryByText("Learn More ↓")).not.toBeInTheDocument();
+    expect(screen.queryByText("Read more")).not.toBeInTheDocument();
   });
 
   it("uses the labels from Sanity", async () => {

@@ -9,6 +9,7 @@ export const notFoundPage = defineType({
       name: "tag",
       title: "Tag",
       type: "string",
+      hidden: true,
       initialValue: "✦ Lost in the Stars",
     }),
     defineField({
@@ -23,13 +24,13 @@ export const notFoundPage = defineType({
       type: "text",
       rows: 2,
       initialValue:
-        "The path you followed leads nowhere — but the one home is always clear.",
+        "The path you followed leads nowhere, but the way home is always clear.",
     }),
     defineField({
       name: "buttonText",
       title: "Button Text",
       type: "string",
-      initialValue: "Return Home",
+      initialValue: "Return home",
     }),
     defineField({
       name: "seo",

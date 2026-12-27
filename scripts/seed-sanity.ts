@@ -152,7 +152,8 @@ async function seed() {
       introGreeting: "Hi, I'm Josephine.",
       introBody:
         "I combine your birth chart and Akashic Records to help you understand your soul more deeply. Your patterns, your purpose and your path.\n\nIf you're here, you're probably ready to understand yourself on a level that changes everything. Abundance, clarity, the right relationships, a real sense of direction. It's all in there.",
-      ctaText: "Explore Readings",
+      ctaText: "Explore readings",
+      howItWorksLinkText: "How it works",
     },
     about: {
       sectionTag: "✦ About",
@@ -204,7 +205,7 @@ async function seed() {
       heading: "i'd love to hear from you",
       description:
         "If you have a question before you book, or you'd simply like to say hello, please don't hesitate to reach out. I read every message personally.",
-      submitText: "Send Message",
+      submitText: "Send message",
     },
   });
 
@@ -264,7 +265,7 @@ async function seed() {
     navLinks: [
       { _key: "nav-readings", label: "Readings", sectionId: "readings" },
       { _key: "nav-about", label: "About", sectionId: "about" },
-      { _key: "nav-how", label: "How It Works", sectionId: "how-it-works" },
+      { _key: "nav-how", label: "How it works", sectionId: "how-it-works" },
       { _key: "nav-contact", label: "Contact", sectionId: "contact" },
     ],
     navCtaText: "Book a Reading",
@@ -276,7 +277,7 @@ async function seed() {
         label: "Follow on TikTok",
       },
     ],
-    copyrightText: "Josephine. All rights reserved.",
+    copyrightText: "Josephine.",
   });
 
   // --- Theme ---

@@ -13,7 +13,7 @@ describe("PageNav", () => {
       />,
     );
 
-    const backLink = screen.getByRole("link", { name: /Back to all readings/ });
+    const backLink = screen.getByRole("link", { name: /All readings/ });
     expect(backLink).toHaveAttribute("href", "/#reading-soul-blueprint");
   });
 

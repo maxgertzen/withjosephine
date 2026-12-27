@@ -2,23 +2,22 @@ import Link from "next/link";
 import { type AnchorHTMLAttributes, type ButtonHTMLAttributes } from "react";
 
 import { LinkContent } from "@/components/NavigationButton";
+import { focusRingClasses } from "@/lib/textStyles";
 import { mergeClasses } from "@/lib/utils";
 
+const pillStyles = "rounded-[50px] font-medium disabled:opacity-50";
+
 const variantStyles = {
-  primary:
-    "bg-j-bg-interactive text-j-text-on-dark rounded-[50px] font-body uppercase tracking-[0.12em] font-medium hover:bg-j-midnight transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-j-deep disabled:opacity-50 disabled:hover:bg-j-bg-interactive",
-  outlined:
-    "bg-transparent text-j-deep border border-j-accent rounded-[50px] font-body uppercase tracking-[0.12em] font-medium hover:bg-j-accent/10 hover:border-j-deep hover:text-j-midnight transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-j-deep disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:border-j-accent",
-  ghost:
-    "bg-transparent text-j-text-muted hover:text-j-text-gold font-body uppercase tracking-[0.1em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-j-deep",
-  destructive:
-    "bg-j-rose text-j-text-on-dark rounded-[50px] font-body uppercase tracking-[0.12em] font-medium hover:bg-j-rose/90 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-j-deep disabled:opacity-50 disabled:hover:bg-j-rose",
+  primary: `${pillStyles} bg-j-bg-interactive text-j-text-on-dark hover:bg-j-midnight disabled:hover:bg-j-bg-interactive`,
+  outlined: `${pillStyles} bg-transparent text-j-deep border border-j-accent hover:bg-j-accent/10 hover:border-j-deep hover:text-j-midnight disabled:hover:bg-transparent disabled:hover:border-j-accent`,
+  ghost: "bg-transparent text-j-text-muted hover:text-j-text-gold",
+  destructive: `${pillStyles} bg-j-rose text-j-text-on-dark hover:bg-j-rose/90 disabled:hover:bg-j-rose`,
 } as const;
 
 const sizeStyles = {
-  default: "px-6 py-3 text-[0.82rem]",
-  sm: "px-4 py-2 text-[0.75rem]",
-  lg: "px-8 py-4 text-[0.88rem]",
+  default: "px-6 py-3 text-[0.875rem]",
+  sm: "px-4 py-2 text-[0.8125rem]",
+  lg: "px-8 py-4 text-[0.9375rem]",
 } as const;
 
 type ButtonBaseProps = {
@@ -47,7 +46,7 @@ export function Button({
   children,
   ...rest
 }: ButtonProps) {
-  const classes = mergeClasses(variantStyles[variant], sizeStyles[size], className);
+  const classes = mergeClasses("font-body transition-colors", focusRingClasses, variantStyles[variant], sizeStyles[size], className);
 
   if (href) {
     const restAsAnchor = rest as AnchorHTMLAttributes<HTMLAnchorElement>;

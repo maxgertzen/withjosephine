@@ -20,7 +20,6 @@ export const Default: Story = {
 export const CustomCopy: Story = {
   args: {
     content: {
-      tag: "✦ A New Chapter",
       heading: "Coming soon",
       description:
         "A few finishing touches and the site opens to everyone. Drop a note if you want to be the first to know.",

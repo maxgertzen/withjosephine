@@ -11,7 +11,7 @@ export function TestimonialCard({ quote, name, detail, className }: TestimonialC
   return (
     <figure
       className={mergeClasses(
-        "bg-j-warm border border-j-border-subtle rounded-[20px] p-8 relative shadow-j-soft",
+        "bg-j-cream border border-j-border-subtle rounded-[20px] p-8 relative shadow-j-soft",
         className,
       )}
     >
@@ -23,7 +23,7 @@ export function TestimonialCard({ quote, name, detail, className }: TestimonialC
       </span>
 
       <blockquote>
-        <p className="font-display text-lg italic text-j-text leading-relaxed">{quote}</p>
+        <p className="font-body text-base leading-[1.7] text-j-text">{quote}</p>
       </blockquote>
 
       <figcaption className="mt-5">

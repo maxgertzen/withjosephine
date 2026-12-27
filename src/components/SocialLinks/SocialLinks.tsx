@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import type { MappedSocialLink } from "@/lib/sanity/mappers";
+import { smallLabelClasses } from "@/lib/textStyles";
 import { mergeClasses } from "@/lib/utils";
 
 const SOCIAL_LABELS: Record<string, string> = {
@@ -45,7 +46,7 @@ export function SocialLinks({ links, linkClassName, className, renderIcon }: Soc
               (link.platform === "tiktok" ? (
                 <TikTokIcon className="w-8 h-8" />
               ) : (
-              <span className="font-body text-xs tracking-wide">
+              <span className={smallLabelClasses}>
                 {SOCIAL_LABELS[link.platform] ?? link.label}
               </span>
             ))}

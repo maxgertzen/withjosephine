@@ -36,7 +36,6 @@ describe("/privacy page", () => {
       _id: "legalPage-privacy",
       title: "Privacy Policy",
       slug: "privacy",
-      tag: "Legal",
       lastUpdated: "2026-07-07",
       body: [],
     });

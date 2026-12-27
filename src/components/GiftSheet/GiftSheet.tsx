@@ -18,7 +18,7 @@ import { COOLING_OFF_CONSENT_LABEL } from "@/lib/compliance/intakeConsent";
 import { applyTokens } from "@/lib/emails/applyTokens";
 import { errorClasses } from "@/lib/formStyles";
 import { useGiftCheckout } from "@/lib/gift/useGiftCheckout";
-import { eyebrowClasses, quietButtonClasses } from "@/lib/textStyles";
+import { goldLabelClasses, quietButtonClasses } from "@/lib/textStyles";
 
 import type { GiftSheetContent } from "./giftSheetCopy";
 
@@ -65,7 +65,7 @@ export function GiftSheet({
 
   return (
     <Sheet open={open} onClose={close} labelledBy={TITLE_ID}>
-      <p className={`${eyebrowClasses} m-0`}>{content.sheetEyebrow}</p>
+      <p className={`${goldLabelClasses} m-0`}>{content.sheetEyebrow}</p>
       <h2 id={TITLE_ID} className={sheetTitleClasses}>
         {applyTokens(content.sheetTitleTemplate, { reading: reading.name, price: reading.price })}
       </h2>

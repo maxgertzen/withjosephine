@@ -3,7 +3,6 @@ import Image from "next/image";
 import { ContactForm } from "@/components/ContactForm";
 import { FaqSection } from "@/components/FaqSection";
 import { Footer } from "@/components/Footer";
-import { GoldDivider } from "@/components/GoldDivider";
 import { Hero } from "@/components/Hero";
 import { HowItWorks } from "@/components/HowItWorks";
 import { Navigation } from "@/components/Navigation";
@@ -11,10 +10,11 @@ import { NewsletterSection } from "@/components/NewsletterSection";
 import type { NotesNavProps } from "@/components/Notes/NotesShell";
 import { ReadingCard, readingCardProps } from "@/components/ReadingCard";
 import { SectionHeading } from "@/components/SectionHeading";
-import { TestimonialCard } from "@/components/TestimonialCard";
+import { TestimonialsSection } from "@/components/TestimonialsSection";
 import type { FooterContent, ReadingsSectionContent } from "@/data/defaults";
 import type { Overrides } from "@/lib/content/nonBlank";
-import { readingAnchorId } from "@/lib/http/routes";
+import { HOME_SECTION_IDS, readingAnchorId } from "@/lib/http/routes";
+import { homeSectionPaddingClasses } from "@/lib/layoutStyles";
 import type { NotesLink } from "@/lib/notes/notes";
 import { sanityImageUrl } from "@/lib/sanity/imageUrl";
 import type {
@@ -65,7 +65,7 @@ export function HomePageView({
       <main id="main">
         <Hero content={hero ?? undefined} />
 
-        <section id="about" className="relative overflow-hidden py-24 px-6">
+        <section id={HOME_SECTION_IDS.about} className={`relative overflow-hidden ${homeSectionPaddingClasses}`}>
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-20 -right-20 h-[350px] w-[350px] rounded-full border border-j-accent/[0.12]"
@@ -75,7 +75,7 @@ export function HomePageView({
             className="pointer-events-none absolute -top-[50px] -right-[50px] h-[280px] w-[280px] rounded-full border border-j-accent/[0.08]"
           />
 
-          <SectionHeading tag={about.sectionTag} heading={about.heading} />
+          <SectionHeading heading={about.heading} />
           <div className="mt-14 max-w-[1100px] mx-auto grid grid-cols-1 md:grid-cols-[300px_1fr] gap-16 items-start">
             <Image
               src={sanityImageUrl(about.imageUrl, { w: 600 })}
@@ -107,15 +107,10 @@ export function HomePageView({
           </div>
         </section>
 
-        <GoldDivider className="max-w-xs mx-auto" />
+        <HowItWorks content={howItWorks ?? undefined} className="bg-j-warm" />
 
-        <HowItWorks content={howItWorks ?? undefined} />
-
-        <GoldDivider className="max-w-xs mx-auto" />
-
-        <section id="readings" className="py-24 px-6">
+        <section id={HOME_SECTION_IDS.readings} className={homeSectionPaddingClasses}>
           <SectionHeading
-            tag={readingsSection.sectionTag}
             heading={readingsSection.heading}
             subheading={readingsSection.subheading}
           />
@@ -128,33 +123,13 @@ export function HomePageView({
           </ul>
         </section>
 
-        <GoldDivider className="max-w-xs mx-auto" />
+        <TestimonialsSection testimonials={testimonials} content={testimonialsSection ?? undefined} className="bg-j-warm" />
 
-        <section className="py-24 px-6">
-          <SectionHeading
-            tag={testimonialsSection?.sectionTag ?? "✦ Kind Words"}
-            heading={testimonialsSection?.heading ?? "what others have said"}
-          />
-          <div className="mt-14 max-w-5xl mx-auto columns-1 md:columns-2 gap-8">
-            {testimonials.map((testimonial) => (
-              <TestimonialCard
-                key={testimonial.id}
-                quote={testimonial.quote}
-                name={testimonial.name}
-                detail={testimonial.detail}
-                className="mb-8 break-inside-avoid"
-              />
-            ))}
-          </div>
-        </section>
-
-        <NewsletterSection fallback={<GoldDivider className="max-w-xs mx-auto" />} />
+        <NewsletterSection />
 
         <FaqSection items={faqItems} nonce={faqNonce} />
 
-        {faqItems.length > 0 && <GoldDivider className="max-w-xs mx-auto" />}
-
-        <ContactForm content={contactSection ?? undefined} />
+        <ContactForm content={contactSection ?? undefined} className="bg-j-warm" />
       </main>
 
       <Footer content={footerContent} socialLinks={socialLinks} notesLink={notesLink} showNewsletterBox={false} />
